@@ -7,17 +7,15 @@ export default function ResumeMusic() {
   const { isPlaying, toggle } = useLofiPlayer();
 
   return (
-    <div
+    <button
+      type="button"
       className={isPlaying ? 'music-control playing' : 'music-control'}
       onClick={toggle}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') toggle();
-      }}
+      aria-pressed={isPlaying}
+      aria-label={isPlaying ? 'Pause lo-fi music' : 'Play lo-fi music'}
     >
       <div className="music-icon">🎵</div>
       <div className="music-text">Lo-fi Music</div>
-    </div>
+    </button>
   );
 }

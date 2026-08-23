@@ -1,15 +1,23 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import Home from '../pages/Home/Home.jsx';
-import Resume from '../pages/Resume/Resume.jsx';
+
+const Home = lazy(() => import('../pages/Home/Home.jsx'));
+const Resume = lazy(() => import('../pages/Resume/Resume.jsx'));
+
+function RouteFallback() {
+  return <div className="route-loading" role="status" aria-live="polite">Loading page…</div>;
+}
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/index.html" element={<Home />} />
-      <Route path="/resume" element={<Resume />} />
-      <Route path="/resume.html" element={<Resume />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/index.html" element={<Home />} />
+        <Route path="/resume" element={<Resume />} />
+        <Route path="/resume.html" element={<Resume />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }

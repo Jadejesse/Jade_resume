@@ -12,16 +12,14 @@ export default function DarkModeToggle() {
   }, [isDark]);
 
   return (
-    <div
+    <button
+      type="button"
       className="dark-mode-toggle"
       onClick={() => setIsDark((value) => !value)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') setIsDark((value) => !value);
-      }}
+      aria-pressed={isDark}
+      aria-label={isDark ? 'Use light theme' : 'Use dark theme'}
     >
       {isDark ? '☀️' : '🌙'}
-    </div>
+    </button>
   );
 }

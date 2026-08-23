@@ -55,7 +55,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="background" style={{ backgroundImage: `url(${base}assets/images/1336080.png)` }} />
+      <div className="background" style={{ backgroundImage: `url(${base}assets/images/1336080.webp)` }} aria-hidden="true" />
 
       <div className="top-bar">
         <div className="logo">JADE</div>
@@ -68,7 +68,7 @@ export default function Home() {
         </nav>
         <div className="weather-date">
           <div className="weather" id="weather">
-            <span className="weather-icon">{weather.icon}</span>
+            <span className="weather-icon" aria-hidden="true">{weather.icon}</span>
             <span className="weather-temp" id="temp">
               {weather.temperature != null ? `${weather.temperature}°C` : '--°C'}
             </span>

@@ -1,20 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Chart, Filler, Legend, LineElement, PointElement, RadialLinearScale, RadarController, Tooltip } from 'chart.js';
+import { skills } from '../../data/skills.js';
 
 Chart.register(RadarController, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
-// Labels + data ported 1:1 from the original skills-radar.js.
-const LABELS = [
-  'Azure Security',
-  'Microsoft 365',
-  'KQL / Telemetry',
-  'Python / API',
-  'AWS Cloud',
-  'Incident Response',
-  'Networking',
-  'SQL & Data',
-];
-const DATA = [90, 88, 86, 86, 86, 88, 80, 84];
+const LABELS = skills.map((skill) => skill.radarLabel || skill.label);
+const DATA = skills.map((skill) => skill.value);
+const accessibleSummary = skills.map((skill) => `${skill.label}: ${skill.value}%`).join(', ');
 
 const chartFrameStyle = {
   width: 'min(500px, 100%)',
@@ -67,9 +59,9 @@ export default function SkillsRadar() {
             grid: { color: border },
             pointLabels: {
               color: cyan,
-              font: { family: "'Rajdhani', 'Segoe UI', sans-serif", size: 13, weight: '700' },
+              font: { family: "'Rajdhani', 'Segoe UI', sans-serif", size: 15, weight: '700' },
             },
-            ticks: { display: false, backdropColor: 'transparent', color: muted, font: { size: 11 } },
+            ticks: { display: false, backdropColor: 'transparent', color: muted, font: { size: 12 } },
             suggestedMin: 0,
             suggestedMax: 100,
           },
@@ -94,7 +86,16 @@ export default function SkillsRadar() {
     <div className="radar-container">
       <h3 style={{ textAlign: 'center', margin: '30px 0 20px', color: '#04293a' }}>Skills Radar Chart</h3>
       <div style={chartFrameStyle}>
-        <canvas id="skillsRadar" ref={canvasRef} width="400" height="400" />
+        <canvas
+          id="skillsRadar"
+          ref={canvasRef}
+          width="400"
+          height="400"
+          role="img"
+          aria-label={`Technical skills radar chart. ${accessibleSummary}`}
+        >
+          {accessibleSummary}
+        </canvas>
       </div>
     </div>
   );

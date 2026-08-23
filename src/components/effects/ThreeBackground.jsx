@@ -135,6 +135,7 @@ export default function ThreeBackground() {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     let W = window.innerWidth;
     let H = window.innerHeight;

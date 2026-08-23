@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { profile } from '../../data/profile.js';
 import { skills } from '../../data/skills.js';
 import { experience } from '../../data/experience.js';
-import { usePageStyles } from '../../hooks/usePageStyles.js';
+import { usePageStyle } from '../../hooks/usePageStyle.js';
 import { useScrollReveal } from '../../hooks/useScrollReveal.js';
 import { useTypewriter } from '../../hooks/useTypewriter.js';
 import { useAvatarEasterEgg } from '../../hooks/useAvatarEasterEgg.js';
+import { scrollToHash } from '../../utils/scrollToHash.js';
 import ThreeBackground from '../../components/effects/ThreeBackground.jsx';
 import CyberpunkFx from '../../components/effects/CyberpunkFx.jsx';
 import ResumeParticles from '../../components/effects/ResumeParticles.jsx';
@@ -19,13 +20,9 @@ import SkillsRadar from '../../components/resume/SkillsRadar.jsx';
 
 const base = import.meta.env.BASE_URL;
 
-// Original Resume stylesheets, loaded only while this page is mounted.
-const RESUME_STYLES = [
-  'legacy/style.css',
-  'legacy/enhanced-features.css',
-  'legacy/advanced-effects.css',
-  'legacy/cyberpunk.css',
-];
+// The consolidated legacy stylesheet is mounted only for this route so its
+// global selectors cannot leak into Home.
+const RESUME_STYLE = 'legacy/resume.css';
 
 const navCards = [
   { href: '#about', icon: '👩‍💻', title: 'About Me', desc: 'Quick intro and profile' },
@@ -35,10 +32,17 @@ const navCards = [
 ];
 
 export default function Resume() {
-  usePageStyles(RESUME_STYLES);
+  const location = useLocation();
+  usePageStyle(RESUME_STYLE);
   useScrollReveal();
   useTypewriter('.main-title', profile.role);
   useAvatarEasterEgg();
+
+  useEffect(() => {
+    if (!location.hash) return undefined;
+    const timer = window.setTimeout(() => scrollToHash(location.hash), 0);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
 
   useEffect(() => {
     document.title = 'Jade Chen - Online Resume';
@@ -58,8 +62,15 @@ export default function Resume() {
 
   return (
     <>
+      <Link
+        className="skip-link"
+        to="/resume#main-content"
+        onClick={() => window.setTimeout(() => scrollToHash('#main-content'), 0)}
+      >
+        Skip to main content
+      </Link>
       <LoadingScreen />
-      <div className="bg-anim" />
+      <div className="bg-anim" aria-hidden="true" />
       <div className="ambient-depth" aria-hidden="true" />
       <div className="ambient-dust" aria-hidden="true" />
       <div className="konami-fx" aria-hidden="true" />
@@ -69,82 +80,98 @@ export default function Resume() {
 
       <header className="hero">
         <div className="hero-inner">
-          <div className="avatar">
+          <button type="button" className="avatar" aria-label="Activate avatar surprise">
             <img src={`${base}${profile.avatar}`} alt={profile.name} className="avatar-img" />
-          </div>
+          </button>
           <div className="hero-text">
             <h1>{profile.name}</h1>
             <p className="role main-title">{profile.role}</p>
           </div>
         </div>
-        <section className="card-grid">
+        <nav className="card-grid" aria-label="Resume sections">
           {navCards.map((card) => (
-            <a className="card-cute" href={card.href} key={card.href}>
-              <div className="card-cute-icon">{card.icon}</div>
+            <Link
+              className="card-cute"
+              to={`/resume${card.href}`}
+              key={card.href}
+              onClick={() => window.setTimeout(() => scrollToHash(card.href), 0)}
+            >
+              <div className="card-cute-icon" aria-hidden="true">{card.icon}</div>
               <div className="card-cute-title">{card.title}</div>
               <div className="card-cute-desc">{card.desc}</div>
-            </a>
+            </Link>
           ))}
-        </section>
+        </nav>
       </header>
 
-      <div className="easter-egg-hints">
+      <aside className="easter-egg-hints" aria-label="Hidden features">
         <div className="hint-title">✨ Hidden Features ✨</div>
         <div className="hint-items">
           <Link to="/" className="hint-item hint-home-btn">
-            <span className="hint-icon">🏠</span>
+            <span className="hint-icon" aria-hidden="true">🏠</span>
             <span className="hint-text">Back to Home Page</span>
           </Link>
           <div className="hint-item">
-            <span className="hint-icon">🎮</span>
+            <span className="hint-icon" aria-hidden="true">🎮</span>
             <span className="hint-text">Try Konami Code: ↑↑↓↓←→←→BA</span>
           </div>
           <div className="hint-item">
-            <span className="hint-icon">🎉</span>
+            <span className="hint-icon" aria-hidden="true">🎉</span>
             <span className="hint-text">Click avatar 10 times for surprise!</span>
           </div>
           <div className="hint-item">
-            <span className="hint-icon">🌙</span>
+            <span className="hint-icon" aria-hidden="true">🌙</span>
             <span className="hint-text">Toggle dark mode (top right)</span>
           </div>
           <div className="hint-item">
-            <span className="hint-icon">💬</span>
+            <span className="hint-icon" aria-hidden="true">💬</span>
             <span className="hint-text">Check the console (F12)</span>
           </div>
         </div>
-      </div>
+      </aside>
 
-      <section id="about" className="card">
+      <main id="main-content">
+        <section id="about" className="card">
         <h2>About Me</h2>
         {profile.summary.map((paragraph) => (
           <p className="about-text" key={paragraph.slice(0, 24)}>{paragraph}</p>
         ))}
-      </section>
+        </section>
 
-      <section id="contact" className="card">
+        <section id="contact" className="card">
         <h2>Contact</h2>
         <ul className="contact-list">
           <li><strong>Email:</strong> <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a></li>
-          <li><strong>Phone:</strong> {profile.contact.phone}</li>
-          <li><strong>LinkedIn:</strong> <a href={profile.contact.linkedin}>{profile.contact.linkedin.replace('https://www.', '')}</a></li>
-          <li><strong>GitHub:</strong> <a href={profile.contact.github}>{profile.contact.github.replace('https://', '')}</a></li>
+          <li><strong>Phone:</strong> <a href={`tel:${profile.contact.phone.replace(/\s/g, '')}`}>{profile.contact.phone}</a></li>
+          <li><strong>LinkedIn:</strong> <a href={profile.contact.linkedin} target="_blank" rel="noreferrer">{profile.contact.linkedin.replace('https://www.', '')}</a></li>
+          <li><strong>GitHub:</strong> <a href={profile.contact.github} target="_blank" rel="noreferrer">{profile.contact.github.replace('https://', '')}</a></li>
         </ul>
-      </section>
+        </section>
 
-      <section id="skills" className="card">
+        <section id="skills" className="card">
         <h2>Skills</h2>
         <div className="skills-grid">
           {skills.map((skill) => (
             <div className="skill" key={skill.label}>
               <div className="skill-head"><span>{skill.label}</span><span className="percent">0%</span></div>
-              <div className="bar" data-percent={skill.value}><div className="fill" /></div>
+              <div
+                className="bar"
+                data-percent={skill.value}
+                role="progressbar"
+                aria-label={skill.label}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow={skill.value}
+              >
+                <div className="fill" />
+              </div>
             </div>
           ))}
         </div>
         <SkillsRadar />
-      </section>
+        </section>
 
-      <section id="experience" className="card">
+        <section id="experience" className="card">
         <h2>Experience</h2>
         {experience.map((job) => (
           <div className="job card-light" key={`${job.company}-${job.period}`}>
@@ -157,19 +184,20 @@ export default function Resume() {
             </ul>
           </div>
         ))}
-      </section>
+        </section>
 
-      <section id="education" className="card">
+        <section id="education" className="card">
         <h2>Education</h2>
         {profile.education.map((item) => (
           <p className="edu-detail" key={item.school}>
             {item.degree}, {item.school}, {item.location}, {item.year}
           </p>
         ))}
-      </section>
+        </section>
+      </main>
 
       <footer>
-        <p>© 2025 {profile.name}</p>
+        <p>© {new Date().getFullYear()} {profile.name}</p>
       </footer>
 
       <ResumeMusic />

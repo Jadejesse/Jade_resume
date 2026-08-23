@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { scrollToHash } from '../../utils/scrollToHash.js';
 
 const loadingScreenStyle = {
@@ -27,11 +28,13 @@ const hiddenStyle = {
 // while it shows; once it clears, it scrolls to the section the visitor arrived
 // at (#about / #skills / …), matching the original.
 export default function LoadingScreen() {
+  const location = useLocation();
+  const initialHash = useRef(location.hash);
   const [hidden, setHidden] = useState(false);
   const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
-    const targetHash = window.location.hash; // captured once at mount
+    const targetHash = initialHash.current;
     document.body.style.overflow = 'hidden';
 
     const timers = [];
@@ -54,6 +57,10 @@ export default function LoadingScreen() {
     <div
       className={hidden ? 'loading-screen hidden' : 'loading-screen'}
       style={hidden ? { ...loadingScreenStyle, ...hiddenStyle } : loadingScreenStyle}
+      role="status"
+      aria-live="polite"
+      aria-label="Loading resume"
+      aria-hidden={hidden}
     >
       <div className="loading-logo">JADE</div>
       <div className="loading-bar-container">

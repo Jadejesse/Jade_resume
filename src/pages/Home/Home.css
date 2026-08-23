@@ -278,6 +278,17 @@
     z-index: 9999;
     transition: all 0.3s ease;
     border: 2px solid rgba(255, 182, 193, 0.5);
+    appearance: none;
+    color: inherit;
+    font: inherit;
+}
+
+.nav-menu a:focus-visible,
+.icon-card:focus-visible,
+.dock-icon:focus-visible,
+.home-music-control:focus-visible {
+    outline: 3px solid #ffd740;
+    outline-offset: 4px;
 }
 
 .home-music-control:hover {

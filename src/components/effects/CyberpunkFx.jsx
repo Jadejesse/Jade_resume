@@ -6,6 +6,8 @@ const COLORS = ['#00e5ff', '#e040fb', '#00e676', '#ffd740', '#00b8d4'];
 
 export default function CyberpunkFx() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
     const crt = document.createElement('div');
     crt.id = 'cp-crt-overlay';
     document.body.appendChild(crt);

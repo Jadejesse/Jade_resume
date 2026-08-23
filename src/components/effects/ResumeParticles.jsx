@@ -7,6 +7,8 @@ const COLORS = ['#aee9ff', '#65d6ff', '#0ea5d8', '#7dd3fc'];
 
 export default function ResumeParticles() {
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
     const handleMove = (event) => {
       const particle = document.createElement('div');
       particle.className = 'particle';

@@ -13,8 +13,9 @@ export function scrollToHash(hash) {
   }
   if (!target) return;
 
-  // Instant scroll: a smooth scroll started right as the loader unmounts gets
-  // cancelled by the relayout, so it would never land. The loader fade already
-  // covers the jump.
-  target.scrollIntoView({ behavior: 'auto', block: 'start' });
+  // Resume makes <body> the scroll container. scrollIntoView is inconsistent
+  // for subsequent HashRouter-only navigations in that setup, so set the body
+  // position explicitly using the target's document-relative top.
+  const top = Math.max(0, target.getBoundingClientRect().top + document.body.scrollTop - 32);
+  document.body.scrollTop = top;
 }

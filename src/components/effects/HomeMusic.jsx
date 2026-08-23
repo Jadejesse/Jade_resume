@@ -7,17 +7,15 @@ export default function HomeMusic() {
   const { isPlaying, toggle } = useLofiPlayer();
 
   return (
-    <div
+    <button
+      type="button"
       className={isPlaying ? 'home-music-control playing' : 'home-music-control'}
       onClick={toggle}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') toggle();
-      }}
+      aria-pressed={isPlaying}
+      aria-label={isPlaying ? 'Pause lo-fi music' : 'Play lo-fi music'}
     >
       <div className="home-music-icon">🎵</div>
       <div className="home-music-text">Lo-fi Music</div>
-    </div>
+    </button>
   );
 }
