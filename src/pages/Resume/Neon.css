@@ -1,0 +1,328 @@
+@media screen {
+  .interactive.night {
+    --pane:rgba(2,10,28,.62);
+    --toolbar:rgba(2,10,28,.82);
+    --soft:#d3e2f3;
+    --highlight:#6af0ff;
+    --grid:rgba(0,229,255,.28);
+  }
+  .interactive .sky-layer {--wall:var(--wall-wide)}
+  @media (max-width:820px), (pointer:coarse) {
+    .interactive .sky-layer {--wall:var(--wall-mobile)}
+  }
+  .interactive.night .sky-layer {
+    background-image:linear-gradient(125deg,#020c30dd,#20053ac2 46%,#00143bd1),var(--wall);
+  }
+  .night .ambient-depth {
+    inset:-30px;
+    background:radial-gradient(ellipse at 5% 20%,#00d6ff47,transparent 42%),
+               radial-gradient(ellipse at 98% 42%,#ac26ff8c,transparent 43%),
+               radial-gradient(ellipse at 18% 105%,#ff3aaf6e,transparent 40%);
+  }
+  .interactive .bar-inner nav a {position:relative;transition:background-color .22s}
+  .interactive .bar-inner nav svg {display:none}
+  .night .avatar {
+    background:#07253c;border-color:var(--cp-cyan);
+    box-shadow:0 0 14px var(--cp-cyan),0 0 28px var(--cp-glow-c);
+    animation:avatarCyberGlow 3.5s ease-in-out infinite;
+  }
+  .interactive .identity {isolation:isolate}
+  .interactive .sheet,.interactive .identity {border-radius:18px}
+  .interactive.night :is(.sheet,.identity) {text-shadow:0 1px 3px #020b21b8}
+  .interactive.night .role-heading p {color:var(--highlight)}
+  .interactive.night .bar-tools button {color:#ffdd75}
+  .interactive .identity .extra {position:relative}
+  .interactive .identity .extra::after {
+    content:"";pointer-events:none;position:absolute;top:-1px;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent 40%,#0ee7ff 47%,#f9ffff 50%,#f58aff 56%,transparent 63%) 100% 0/260% 100%;
+    filter:drop-shadow(0 0 3px #60efff);
+    animation:travelLine 4.8s infinite ease-in-out;
+  }
+  .interactive .bar-inner nav a:is(:hover,[aria-current]) {color:var(--key-color)}
+  .interactive .bar-inner nav a::after {
+    content:"";position:absolute;left:15%;right:15%;bottom:-7px;height:2px;
+    background:var(--key-color);border-radius:3px;box-shadow:0 0 8px var(--key-color);
+    transform:scaleX(0);transition:transform .26s;
+  }
+  .interactive .bar-inner nav a:is(:hover,[aria-current])::after {transform:scaleX(1)}
+  .night .brand-spark,.night .bar-tools button svg {filter:drop-shadow(0 0 8px currentColor)}
+  .night .identity {
+    background:rgba(2,10,25,.78);
+    box-shadow:0 0 30px #00e5ff1a,inset 0 1px 0 #00e5ff24;
+    border-color:var(--cp-border);backdrop-filter:blur(14px);
+  }
+  .night .id-actions .save {
+    background:linear-gradient(112deg,#68f9eb,#71dfff 55%,#c0b5ff);
+    color:#051839;text-shadow:none;box-shadow:0 3px 21px #55dcff29;border:0;
+  }
+  .extra {container-type:inline-size}
+  .extra .scene-controls {width:100%;min-width:0}
+  @container (max-width:245px) {
+    .extra .equalizer {display:none}
+  }
+  .extra .scene-controls .player {flex:1;min-width:0;width:auto}
+  .night .extra .player svg,.night .extra .equalizer {color:#f997e8}
+  .night .sheet {--highlight:var(--neon-night)}
+  .interactive.day .sheet {--highlight:var(--neon-day)}
+  .interactive .sheet {
+    --glow:color-mix(in srgb,var(--highlight) 28%,transparent);
+    --wash:color-mix(in srgb,var(--highlight) 9%,transparent);
+    position:relative;
+    background:radial-gradient(ellipse 42rem 21rem at 0 0,var(--wash),transparent),var(--pane);
+    border-color:var(--glow);backdrop-filter:blur(11px);
+    box-shadow:0 18px 40px #030c2929,inset 0 1px 1px #ffffff12;
+    transition:border-color .32s,box-shadow .32s,transform .36s ease;
+  }
+  .interactive.night .sheet {
+    /* Brighter bevels frame a steady, darker reading area. */
+    background:
+      radial-gradient(ellipse 17rem 7rem at 0 0,var(--wash),transparent 95%),
+      linear-gradient(112deg,rgba(2,10,28,.54),var(--pane) 12%,rgba(2,10,28,.67) 64%,rgba(2,10,28,.56));
+    border-color:color-mix(in srgb,var(--highlight) 60%,transparent);
+    box-shadow:0 9px 28px #02071c63,0 0 18px var(--glow),
+      inset 0 1px 0 #ccfeff30,inset 1px 0 0 #8aefff1a,inset 0 -1px 0 #a08bff33;
+    backdrop-filter:blur(14px);
+  }
+  .interactive.night .identity {
+    background:radial-gradient(ellipse at 50% 0%,#35eeff16,transparent 53%),
+      linear-gradient(140deg,#04101d99,#020a19ca 34%,#030d20c4 73%,#08162baa);
+    box-shadow:inset 0 1px 0 #a9ffff54,inset 0 -1px 0 #aeabff38,0 0 27px #00e5ff23,0 14px 38px #0005;
+  }
+  .interactive.night .sheet::before {
+    border:1px solid transparent;
+    box-shadow:inset 0 1px 0 #8dffff20;
+    background:
+      radial-gradient(ellipse 18rem 3.5rem at 18% 0%,color-mix(in srgb,var(--highlight) 24%,transparent),transparent 89%),
+      radial-gradient(ellipse 12rem 4rem at 98% 100%,var(--wash),transparent 95%);
+  }
+  .interactive .sheet::before,.interactive .sheet::after {
+    content:"";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;
+  }
+  @supports (mask-composite:exclude) {
+    .interactive.day .sheet::before {
+      padding:1px;
+      background:linear-gradient(120deg,var(--highlight),transparent 15% 34%,var(--glow),transparent 60%,var(--highlight)) 0 0 / 175% 100%;
+      mask:linear-gradient(white,white) content-box,linear-gradient(white,white);mask-composite:exclude;
+      opacity:.9;
+      transition:background-position 1.15s;
+    }
+  }
+  /* Keep scanlines behind the content, including in light mode. */
+  .interactive .crt {z-index:1}
+  .interactive.day .crt {display:none}
+  .night .sheet :is(.qualification,.connections,.project-row) svg {filter:drop-shadow(0 0 5px var(--glow))}
+  .interactive .position::after {
+    content:"";position:absolute;top:10px;bottom:0;left:-1.5px;width:2px;
+    background:linear-gradient(var(--highlight),#779fff80 65%,transparent);
+    transform-origin:top;transform:scaleY(0);
+  }
+  .interactive .illuminated.position::after {transform:scaleY(1);transition:transform 1.1s cubic-bezier(.2,.7,.25,1)}
+  .night .illuminated.position::before {
+    box-shadow:0 0 0 4px var(--wash),0 0 14px var(--highlight);
+    animation:lightNode .7s ease-out;
+  }
+  .interactive .skill-row i {background:linear-gradient(90deg,#967bfd,#41ceea 51%,var(--highlight));position:relative}
+  .interactive .skill-row i::after {
+    content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 10px var(--highlight);
+    opacity:.25;
+  }
+  .night .revealed .skill-row i::after {animation:signalPulse 2.8s ease-in-out infinite alternate}
+  .night .revealed .skill-row:nth-child(even) i::after {animation-delay:-1.4s}
+  .interactive .radar-frame:has(canvas)::after {
+    content:"";pointer-events:none;position:absolute;left:var(--sweep-x);top:var(--sweep-y);
+    width:var(--sweep-size,0);height:var(--sweep-size,0);translate:-50% -50%;border-radius:50%;
+    background:conic-gradient(transparent 78%,var(--glow) 99.45%,var(--highlight) 99.75%,transparent);
+    opacity:.78;animation:sweep 8s linear infinite;
+  }
+  .interactive .radar-frame canvas {filter:drop-shadow(0 0 8px var(--wash))}
+  .interactive:has(> .loading-screen:not(.hidden)) .sheet.revealed,
+  .interactive:has(> .loading-screen:not(.hidden)) .illuminated.position::before {animation-play-state:paused}
+}
+@keyframes avatarCyberGlow {
+  50% {border-color:var(--cp-magenta);box-shadow:0 0 18px var(--cp-magenta),0 0 36px var(--cp-glow-m)}
+}
+/* Use a separate border so a hover never restarts a section's entrance. */
+@keyframes cyberCardGlow {
+  0%,100% {
+    border-color:var(--cp-cyan);
+    box-shadow:0 0 14px #00e5ff59,0 0 28px #00e5ff1f,inset 0 0 16px #00e5ff12;
+  }
+  33% {
+    border-color:var(--cp-magenta);
+    box-shadow:0 0 14px #e040fb59,0 0 28px #e040fb1f,inset 0 0 16px #e040fb12;
+  }
+  66% {
+    border-color:var(--cp-green);
+    box-shadow:0 0 14px #00e67659,0 0 28px #00e6761f,inset 0 0 16px #00e67612;
+  }
+}
+@keyframes travelLine {55%,100%{background-position:0 0}}
+@keyframes lightNode {from{transform:scale(.55)}45%{transform:scale(1.45)}}
+@keyframes signalPulse {to{opacity:.65}}
+@keyframes sweep {to{transform:rotate(1turn)}}
+
+@media screen and (min-width:981px) {
+  .interactive .resume-grid {
+    width:min(1100px,91%);grid-template-columns:minmax(270px,28fr) minmax(0,72fr);
+    padding-top:34px;gap:clamp(23px,2.1vw,32px);
+  }
+  .interactive .identity {
+    top:123px;padding:31px 24px 25px;text-align:center;
+    max-height:calc(100svh - 145px);
+  }
+  .interactive .address {justify-content:center}
+  .interactive .identity .nameplate {margin:13px auto 9px}
+  .interactive .sheet {scroll-margin-top:123px;padding:clamp(25px,2.3vw,34px)}
+  .interactive .bar-top {
+    backdrop-filter:none;background:none;border:0;padding-top:16px;pointer-events:none;
+  }
+  .interactive .bar-top::before {
+    content:"";position:absolute;inset:0 0 -23px;z-index:-1;
+    backdrop-filter:blur(13px);
+    mask-image:linear-gradient(to bottom,black 77%,transparent);
+  }
+  .interactive .bar-inner {display:grid;grid-template-columns:auto 1fr auto;gap:20px;padding-block:0}
+  .interactive .bar-inner>* {
+    pointer-events:auto;background:var(--toolbar);border-radius:17px;backdrop-filter:blur(17px);
+    box-shadow:0 7px 21px #09183a2e;border:1px solid var(--grid);
+  }
+  .interactive.night .bar-inner>* {
+    border-color:var(--cp-border);box-shadow:0 0 12px #00e5ff20,inset 0 1px 0 #7dfbff22;
+  }
+  .interactive .bar-inner .jade-logo {padding:15px 18px;font-size:1.13rem;gap:8px;height:56px}
+  .interactive .bar-inner .brand-spark {width:24px;height:24px}
+  .interactive .bar-tools {padding:0}
+  .interactive .bar-tools button {width:56px;height:54px;justify-content:center;border:0;border-radius:inherit}
+  .interactive .bar-tools button svg {width:22px;height:22px}
+  .interactive .bar-inner nav {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px}
+  .interactive .bar-inner nav a {
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;line-height:1.1;
+    font-size:.87rem;font-weight:600;padding:10px 1px;border-radius:12px;
+    transition:background-color .22s;
+  }
+  .interactive .bar-inner nav a:is(:hover,[aria-current]) {background:color-mix(in srgb,var(--key-color) 12%,transparent)}
+  .interactive .bar-inner nav a::after {bottom:0;left:29%;right:29%}
+  .interactive .bar-inner nav svg {color:var(--key-color);display:block}
+  .night .bar-inner nav svg {filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 57%,transparent))}
+  .interactive .bar-inner nav a:hover svg {scale:1.1}
+}
+@media screen and (min-width:981px) and (max-width:1080px) {
+  .interactive .bar-inner {gap:12px}
+  .interactive .bar-inner .jade-logo {padding:13px 11px}
+  .interactive .bar-inner nav a {font-size:.825rem}
+}
+@media screen and (min-width:981px) and (hover:hover) and (pointer:fine) {
+  .interactive.night[data-quality=full] .sheet:is(:hover,:focus-within)::before {
+    animation:cyberCardGlow 2s linear infinite;
+  }
+  .interactive.day[data-quality=full] .sheet:hover {
+    box-shadow:0 20px 42px #030c2940,0 0 23px var(--glow);
+    border-color:var(--highlight);
+  }
+  .interactive.day[data-quality=full] .sheet:hover::before {background-position:100% 0}
+  .interactive[data-quality=full] .sheet:not(#experience):hover {
+    transform:perspective(1400px) rotateX(.6deg) rotateY(-.38deg) translateY(-3px);
+  }
+  .interactive[data-quality=full] .sheet:not(#experience)::after {
+    background:linear-gradient(105deg,transparent 40%,var(--wash),transparent 60%) 100% 0 / 300% 100% no-repeat;
+  }
+  .interactive[data-quality=full] .sheet:not(#experience):hover::after {
+    background-position:0 0;transition:background-position 1.1s ease-out;
+  }
+}
+@media screen and (max-width:980px){
+  .extra .scene-controls {width:auto}
+  .interactive .bar-inner nav a::after {bottom:-3px}
+}
+@media screen and (max-width:650px){
+
+  .extra .scene-controls .player {min-height:43px}
+  .extra summary {min-height:32px}
+  .interactive .bar-inner nav a::after {display:none}
+  .interactive .bar-inner nav a[aria-current] {background:color-mix(in srgb,var(--key-color) 13%,transparent)}
+  .interactive .extra {gap:7px}
+}
+@media screen and (max-width:400px){
+  .extra .scene-controls,.extra details {width:100%}
+  .interactive .extra {gap:12px}
+}
+.interactive[data-quality=light] :is(.crt,.ambient-dust) {display:none}
+.interactive[data-quality=light] .ambient-depth {animation:none}
+@media screen {
+  .interactive[data-quality=light] .sheet {backdrop-filter:blur(6px)}
+  .interactive[data-quality=light] .identity {backdrop-filter:blur(8px)}
+  .interactive[data-quality=light] .extra .player {backdrop-filter:none}
+  .interactive[data-quality=light][data-scrolling] .avatar {animation-play-state:paused}
+  .interactive[data-quality=light][data-scrolling] .radar-frame::after,
+  .interactive[data-quality=light][data-scrolling] .extra::after,
+  .interactive[data-quality=light][data-scrolling] .skill-row i::after {animation-play-state:paused}
+  @supports not (backdrop-filter:blur(1px)) {
+    .interactive.night :is(.sheet,.identity) {background:rgba(2,10,28,.85)}
+  }
+}
+.interactive[data-quality=off] :is(.ambient-depth,.ambient-dust,.avatar,.sheet,.party-image-overlay,.party-image),
+.interactive[data-quality=off] :is(.resume-grid,.bar-top) *,
+.interactive[data-quality=off] :is(.resume-grid,.bar-top) *::before,
+.interactive[data-quality=off] :is(.resume-grid,.bar-top) *::after {
+  animation:none!important;transition:none!important;
+}
+.interactive[data-quality=off] .radar-frame::after,.interactive[data-quality=off] .ambient-dust {display:none}
+.interactive[data-quality=off] .avatar:hover {transform:none}
+
+/* City lights fade into the profile instead of extending under the copy. */
+.profile-city {display:none}
+@media screen {
+  .interactive .profile-city {
+    display:block;position:absolute;top:0;left:0;width:100%;height:163px;
+    pointer-events:none;z-index:-1;
+    mask-image:linear-gradient(#000 0 63%,transparent 100%);
+  }
+  .interactive .tower-lights {
+    filter:drop-shadow(0 0 3px #ff3bd9);
+    animation:beacon 2.9s infinite alternate ease-in-out;
+  }
+  .interactive.night .identity {
+    border-color:#69e8ff9e;
+    background:linear-gradient(150deg,#11113fba,#020b22cc 37%,#0b0f2ec9 66%,#27154ab0);
+    box-shadow:0 0 24px #00ddff40,0 14px 38px #03071f7a,
+      inset 0 1px 1px #a4ffff61,inset 0 -1px 1px #cc88ff61;
+  }
+  .interactive .avatar {isolation:isolate}
+  .interactive .avatar::before {
+    content:"";position:absolute;inset:-7px;z-index:-1;
+    pointer-events:none;border-radius:50%;padding:2px;
+    background:conic-gradient(transparent 0 4%,#cbfaff 5%,#10faff 20%,transparent 24% 31%,#f794ff 32% 49%,transparent 51% 57%,#a58cff 59%,#35ffff 79%,transparent 82% 85%,#ff9adf 87% 98%,transparent 99%);
+    mask:linear-gradient(white,white) content-box,linear-gradient(white,white);
+    mask-composite:exclude;
+  }
+  .interactive .sheet h2::before {
+    content:"";display:inline-block;flex:0 0 13px;height:19px;
+    clip-path:polygon(50% 0,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%,0 50%,35% 36%);
+    background:var(--highlight);
+  }
+  .interactive .sheet h2 {gap:10px}
+  .interactive.night .bar-inner nav a[aria-current] {
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--key-color) 55%,transparent),inset 0 0 16px color-mix(in srgb,var(--key-color) 17%,transparent);
+  }
+}
+@keyframes beacon {from{opacity:.45}to{opacity:1}}
+@media screen and (max-width:980px) {
+  .interactive .profile-city {
+    height:155px;
+    width:100%;
+    mask-image:linear-gradient(90deg,black,transparent 59%);
+    opacity:.56;
+  }
+  .interactive.night .identity {background:linear-gradient(135deg,#101236bf,#040b22e3 70%,#28144bbb)}
+}
+@media screen and (min-width:981px) and (max-height:730px) {
+  .interactive .identity {padding-block:19px 15px;top:112px;max-height:calc(100svh - 126px)}
+  .interactive .identity .avatar img {width:78px;height:78px}
+  .interactive .profile-city {max-height:130px}
+  .interactive .identity .extra {padding-top:14px;margin-top:15px}
+  .interactive .identity .id-actions {margin-top:16px}
+}
+@media screen and (max-width:400px) {
+  .interactive .sheet h2 {gap:7px;letter-spacing:.015em}
+  .interactive .sheet h2::before {flex-basis:10px}
+}

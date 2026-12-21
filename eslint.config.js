@@ -5,6 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 export default [
   { ignores: ['dist', 'legacy', 'public/legacy'] },
   js.configs.recommended,
+  { files: ['scripts/*.mjs'], languageOptions: {globals:{console:'readonly',Buffer:'readonly',process:'readonly'}} },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

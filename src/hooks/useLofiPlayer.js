@@ -1,64 +1,48 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { asset } from '../utils/asset.js';
+import { playOnOpen } from '../utils/playOnOpen.js';
 
-// One shared lo-fi player for the WHOLE app. Home and Resume both drive this
-// single Audio instance, so client-side navigation can never stack two tracks.
-// (The old static site avoided overlap only because each page was a full reload;
-// in the SPA the previous page's audio used to keep playing under the next one.)
-const PRIMARY_SRC = 'https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3';
-const FALLBACK_SRC = 'https://cdn.pixabay.com/audio/2022/03/10/audio_12b0c7443c.mp3';
+// One track per tab. Route changes remove the button, not the audio or playhead.
+// Both builds provide the original recording locally, without a CDN dependency.
+const track = new Audio();
+track.loop = true;
+track.volume = 0.24;
+track.preload = 'auto';
+track.src = asset('assets/audio/lofi.mp3');
 
-let audio = null;
-let autoStarted = false;
-
-function getAudio() {
-  if (audio) return audio;
-  audio = new Audio(PRIMARY_SRC);
-  audio.loop = true;
-  audio.volume = 0.15;
-  audio.addEventListener('error', () => {
-    if (audio.src !== FALLBACK_SRC) {
-      audio.src = FALLBACK_SRC;
-      audio.load();
-    }
-  });
-  return audio;
+let cancelAutoplay;
+export function startLofi() {
+  cancelAutoplay ??= playOnOpen(track);
 }
 
+function snapshot() {
+  return {
+    isPlaying: !track.paused && !track.error,
+    elapsed: Math.floor(track.currentTime || 0),
+    duration: Math.floor(track.duration || 0),
+    unavailable: !!track.error,
+  };
+}
 export function useLofiPlayer() {
-  const [isPlaying, setIsPlaying] = useState(() => (audio ? !audio.paused : false));
-
+  const [state, setState] = useState(snapshot);
   useEffect(() => {
-    const a = getAudio();
-    const sync = () => setIsPlaying(!a.paused);
-    a.addEventListener('play', sync);
-    a.addEventListener('pause', sync);
-    sync();
-
-    // One-time auto-start (first mount ever): try autoplay, then fall back to the
-    // first user interaction. Later mounts must NOT restart it, so a user's manual
-    // pause is respected when navigating between routes, and listeners never stack.
-    if (!autoStarted) {
-      autoStarted = true;
-      a.play().then(sync).catch(() => {
-        const start = () => a.play().then(sync).catch(() => {});
-        document.addEventListener('click', start, { once: true });
-        document.addEventListener('keydown', start, { once: true });
-      });
-    }
-
-    // Do NOT pause on unmount — the singleton plays continuously across routes
-    // (every route renders a music control, so it always has an owner).
-    return () => {
-      a.removeEventListener('play', sync);
-      a.removeEventListener('pause', sync);
+    const sync = () => {
+      const next = snapshot();
+      setState(prev => Object.keys(next).every(k => prev[k] === next[k]) ? prev : next);
     };
+    const events = ['play', 'playing', 'pause', 'timeupdate', 'loadedmetadata', 'error'];
+    events.forEach(type => track.addEventListener(type, sync));
+    sync();
+    return () => events.forEach(type => track.removeEventListener(type, sync));
   }, []);
-
-  const toggle = useCallback(() => {
-    const a = getAudio();
-    if (a.paused) a.play().catch(() => {});
-    else a.pause();
-  }, []);
-
-  return { isPlaying, toggle };
+  function toggle() {
+    cancelAutoplay?.();
+    if (!track.paused && !track.error) return track.pause();
+    if (track.error) track.load();
+    // Keep play in the actual click handler for mobile browser audio policies.
+    track.play().catch(error => {
+      if (error.name !== 'AbortError') setState({...snapshot(), unavailable:true});
+    });
+  }
+  return {...state, toggle};
 }

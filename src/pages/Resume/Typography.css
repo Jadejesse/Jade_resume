@@ -1,0 +1,152 @@
+/* Keep the cyberpunk typography scoped to the on-screen résumé. */
+@media screen {
+  .interactive {
+    --display-face: Orbitron, 'Space Grotesk Variable', sans-serif;
+    --reading-face: Rajdhani, 'Segoe UI', sans-serif;
+    --neon-type: 0 0 7px var(--cp-cyan), 0 0 15px var(--cp-cyan), 0 0 30px var(--cp-glow-c);
+    --body-size: 1.125rem;
+  }
+  .interactive :is(.resume-grid,.bar-inner) {
+    font-family:var(--reading-face);
+    font-weight:500;
+  }
+  .interactive :is(.resume-grid,.bar-inner) button {font-family:var(--reading-face)}
+  .interactive :is(.identity .nameplate,.sheet h2,.sheet h3) {
+    font-family:var(--display-face);
+    font-weight:700;
+    letter-spacing:1px;
+  }
+  .interactive .identity-copy {min-width:0;container-type:inline-size}
+  .interactive .identity .nameplate {
+    font-size:2rem;
+    font-size:clamp(1.32rem,15.3cqi,2.375rem);
+    line-height:1.18;
+  }
+  .interactive .main-title {
+    font-family:var(--reading-face);
+    font-weight:600;
+    font-size:1.125rem;
+    letter-spacing:clamp(1px,.8cqi,2px);
+    line-height:1.36;
+    text-wrap:balance;
+  }
+  .interactive .sheet h2 {
+    color:var(--highlight);
+    font-size:clamp(1.5rem,2.05vw,1.75rem);
+    line-height:1.3;
+    text-wrap:balance;
+  }
+  .interactive .sheet h3 {
+    font-size:1.075rem;line-height:1.46;letter-spacing:.5px;
+    text-wrap:pretty;overflow-wrap:anywhere;
+  }
+  .interactive .company h3 {font-size:1.15rem}
+  .interactive .sheet h4 {
+    font-size:1.25rem;letter-spacing:.012em;font-weight:700;line-height:1.35;
+  }
+  .interactive :is(.sheet p,.position ul,.connections a,.skill-row) {
+    font-size:var(--body-size);line-height:1.72;font-weight:500;
+  }
+  .interactive .sheet .role-heading p {font-size:1rem;font-weight:600;line-height:1.55}
+  .interactive :is(.job-meta,.project-row span,.address,.qualification>span,.extra details,.extra .player,.id-actions a,.more-role,.connections a) {
+    font-size:1.0625rem;
+  }
+  .interactive .address {font-size:1rem}
+  .interactive :is(.job-meta,.project-row span,.address,.bar-inner nav a,.connections a) {
+    font-weight:600;
+  }
+  .interactive :is(.qualification p,.skill-row,.project-row p,.connections a) {line-height:1.55}
+  .interactive .skill-row b {font:700 .875rem/1.5 var(--display-face);letter-spacing:.02em}
+  .interactive .bar-inner nav a {font-size:1rem}
+  .interactive.night .sheet h2 {
+    color:var(--cp-cyan);
+    text-shadow:var(--neon-type);
+  }
+  /* Keep the letter strokes bright inside the cyan and magenta halos.
+     The same values apply while the glitch is idle or motion is off. */
+  .interactive.night .identity .nameplate {
+    --name-ink:#53f5ff;
+    --name-light:0 0 2px #7cfbff,0 0 7px var(--cp-cyan),
+                 0 0 15px var(--cp-cyan),0 0 30px #00e5ff90;
+    color:var(--name-ink);
+    text-shadow:var(--name-light);
+  }
+  .interactive.night:not([data-quality=off]) .name-ink {
+    animation:neonBreath 5.6s ease-in-out infinite;
+  }
+  .interactive.night:not([data-quality=off]) .sheet.revealed h2 {
+    animation:headingLight .82s ease-out both;
+  }
+  .interactive:has(> .loading-screen:not(.hidden)) .sheet.revealed h2,
+  .interactive[data-quality=light][data-scrolling] .name-ink {animation-play-state:paused}
+  .interactive.night .sheet h3 {
+    color:#89f2ff;text-shadow:0 0 8px var(--cp-glow-c);
+  }
+  .interactive.night .main-title {
+    color:#ff89fd;
+    text-shadow:0 0 2px #fb68ff,0 0 8px var(--cp-magenta),0 0 18px #e040fb9e;
+  }
+  .interactive.night .role-typed::after {
+    background:var(--cp-cyan);box-shadow:0 0 8px var(--cp-cyan);
+  }
+  .interactive.night :is(.sheet p,.position ul,.skill-row) {color:var(--cp-text)}
+  .interactive.night #about p {
+    color:#cef8ff;
+    text-shadow:0 1px 3px #020b21c0,0 0 6px #59ebff30;
+  }
+  .interactive.night .role-heading p {color:var(--highlight)}
+  .interactive.night .connections a,.interactive.night .connections svg {color:var(--cp-cyan)}
+  .interactive.night .connections a:hover {text-shadow:0 0 9px var(--cp-cyan);color:#fff}
+  .interactive.night .project-row:hover h3 {color:var(--highlight)}
+  .interactive .nameplate .chromatic {display:none}
+  .interactive.night[data-quality=full] .identity .nameplate {
+    animation:nameGlitch 8s infinite;
+  }
+}
+@keyframes neonBreath {
+  0%,100% {opacity:1}
+  50% {opacity:.85}
+}
+@keyframes headingLight {
+  0% {opacity:.74}
+  38% {color:#c3fcff;text-shadow:0 0 8px var(--cp-cyan),0 0 19px var(--cp-cyan),0 0 32px var(--glow)}
+  100% {color:var(--cp-cyan);text-shadow:var(--neon-type);opacity:1}
+}
+@keyframes nameGlitch {
+  0%,88%,91%,100% {
+    color:var(--name-ink);text-shadow:var(--name-light);transform:none;
+  }
+  89% {
+    color:white;text-shadow:-3px 0 var(--cp-magenta),3px 2px var(--cp-cyan);
+    transform:translateX(-2px) skewX(-3deg);
+  }
+  90% {
+    color:var(--cp-cyan);text-shadow:3px 0 var(--cp-cyan),-3px -2px var(--cp-magenta);
+    transform:translateX(2px) skewX(3deg);
+  }
+}
+@media screen and (max-width:1100px) {
+  .interactive {--body-size:1.0625rem}
+  .interactive .bar-inner nav a {font-size:.94rem}
+  .interactive .sheet h4 {font-size:1.17rem}
+}
+@media screen and (max-width:650px) {
+  .interactive .main-title {font-size:1.0625rem;letter-spacing:.05em}
+  .interactive .sheet h2 {font-size:1.375rem;letter-spacing:.035em}
+  .interactive .sheet h3,.interactive .company h3 {font-size:1rem;letter-spacing:.025em}
+  .interactive .address,.interactive .job-meta,.interactive .extra details {font-size:.965rem}
+  .interactive .sheet .role-heading p {font-size:.975rem}
+  .interactive .sheet .position ul {line-height:1.6}
+  .interactive .skill-row b {font-size:.81rem}
+}
+@media screen and (max-width:360px) {
+  .interactive .bar-inner nav a {font-size:.88rem}
+  .interactive .identity .nameplate {letter-spacing:.025em}
+}
+/* Fit the full role and location within the medium-width identity column. */
+@media screen {
+  @container (min-width: 192px) and (max-width: 242px) {
+    .interactive .main-title {font-size:1.0625rem;letter-spacing:1px}
+    .interactive .address {font-size:.9375rem}
+  }
+}

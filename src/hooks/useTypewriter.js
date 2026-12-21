@@ -1,29 +1,19 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
-// Title typewriter effect from the original advanced-effects.js / enhanced-features.js.
-// The full `text` is passed in explicitly (from the data layer) instead of being read
-// from the DOM, so a re-run (StrictMode, HMR, fast re-nav) can never capture an
-// already-cleared element and "type" an empty string — which is what intermittently
-// left the subtitle blank. The cleanup always restores the COMPLETE text.
-export function useTypewriter(selector, text, speed = 100) {
+// Characters are revealed inside a reserved text block so the sidebar never jumps.
+export function useTypewriter(text, enabled, speed = 72) {
+  const [count, setCount] = useState(0);
   useEffect(() => {
-    const el = document.querySelector(selector);
-    const full = text != null ? text : el?.textContent ?? '';
-    if (!el || !full) return undefined;
-
+    if (!enabled) return;
     let index = 0;
     let timer;
-    el.textContent = '';
-    const type = () => {
-      index += 1;
-      el.textContent = full.slice(0, index);
-      if (index < full.length) timer = window.setTimeout(type, speed);
-    };
-    timer = window.setTimeout(type, 500);
-
-    return () => {
-      window.clearTimeout(timer);
-      el.textContent = full; // never leave the title blank
-    };
-  }, [selector, text, speed]);
+    function tick() {
+      setCount(++index);
+      if (index < text.length) timer = window.setTimeout(tick, speed);
+    }
+    setCount(0);
+    timer = window.setTimeout(tick, 750);
+    return () => window.clearTimeout(timer);
+  }, [enabled, text, speed]);
+  return enabled ? text.slice(0, count) : text;
 }

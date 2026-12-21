@@ -1,0 +1,46 @@
+/* Warm foreground reflections, separate from the pointer trail. */
+.petals,.sky-glints {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals {z-index:-1}
+.petals i,.sky-glints i {position:absolute;display:block}
+.petals i {
+  aspect-ratio:1.75;
+  border-radius:80% 14% 75% 13%;
+  background:radial-gradient(ellipse at 80% 37%,#fff3de,#ffabb4 51%,#f47fa7);
+  box-shadow:0 0 10px #ff8e9860,inset 1px -1px 2px #ffa7c5;
+  rotate:var(--turn);
+  animation:petalDrift var(--speed) var(--delay) infinite ease-in-out alternate;
+}
+.petals i:nth-child(4n) {filter:blur(1.7px)}
+.petals i:nth-child(3n) {animation-direction:alternate-reverse}
+@keyframes petalDrift {
+  0% {transform:translate3d(-18px,-11vh,0) rotateZ(-80deg) rotateX(35deg);opacity:.18}
+  30% {opacity:.87}
+  53% {transform:translate3d(39px,2vh,0) rotateZ(40deg) rotateX(65deg);opacity:.66}
+  78% {opacity:.76}
+  100% {transform:translate3d(10px,14vh,0) rotateZ(150deg) rotateX(10deg);opacity:.12}
+}
+.sky-glints {position:fixed;z-index:1}
+.sky-glints i {
+  aspect-ratio:1;
+  filter:drop-shadow(0 0 4px #ceffff) drop-shadow(0 0 8px #28f5ff);
+  animation:crystalPulse var(--speed) var(--delay) ease-in-out infinite alternate;
+}
+.sky-glints i::after {
+  content:"";position:absolute;inset:0;
+  background:#f7ffff;
+  clip-path:polygon(50% 0,56% 39%,65% 46%,98% 50%,65% 54%,56% 61%,50% 100%,44% 61%,35% 54%,2% 50%,35% 46%,44% 39%);
+}
+.sky-glints i:nth-child(2n) {filter:drop-shadow(0 0 5px #ffc1ff) drop-shadow(0 0 11px #fd34ff)}
+@keyframes crystalPulse {
+  from {transform:scale(.45) rotate(-9deg);opacity:.25}
+  to {transform:scale(1.22) rotate(9deg);opacity:1}
+}
+.interactive.day .sky-glints {opacity:.95}
+.interactive[data-scrolling] .sky-glints i {animation-play-state:paused}
+@media (max-width:900px) {
+  .petals i {max-width:12px}
+  .petals i:nth-child(odd) {left:6%!important}
+  .petals i:nth-child(even) {left:88%!important}
+  .sky-glints i {max-width:14px}
+}
+@media print {.petals,.sky-glints {display:none}}

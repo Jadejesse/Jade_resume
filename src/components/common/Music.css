@@ -1,0 +1,81 @@
+/* Keep the main action visible even on a 320px wide screen. */
+.scene-controls button.soundtrack {
+  --wave:#813765;
+  --disc:#ffc1da;
+  position:relative;
+  border-radius:18px;
+  line-height:1;
+  min-height:54px;
+  padding:7px 12px 7px 7px;
+  gap:9px;
+  overflow:hidden;
+  font-weight:650;
+}
+.home-bottom .scene-controls .soundtrack {
+  width:159px;justify-content:center;
+  color:#441c3d;
+  background:linear-gradient(113deg,#ffe1c4,#ffabc5 55%,#dea5ff);
+  box-shadow:0 2px 18px #fb82b452,inset 0 1px #fff9;
+}
+.scene-controls .soundtrack .vinyl {
+  flex:none;
+  display:grid;
+  place-items:center;
+  position:relative;
+  height:36px;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#131227;
+  box-shadow:0 2px 5px #03041955,0 0 0 1px #fff6;
+  isolation:isolate;
+}
+.vinyl::before,.vinyl::after {
+  content:"";position:absolute;inset:1px;border-radius:inherit;z-index:-1;
+}
+.vinyl::before {
+  background:repeating-radial-gradient(circle,transparent 0px 1px,#8f9dbb52 1.4px 1.9px),
+    conic-gradient(#080819,#585068 12%,#0c0c13 27% 49%,#4b536b 62%,#100f23 80%);
+}
+.vinyl::after {inset:24%;background:var(--disc)}
+.scene-controls button.soundtrack .vinyl svg {display:block;width:10px;height:10px;color:#111028}
+.interactive .scene-controls button.soundtrack .vinyl svg {color:#130a26}
+.scene-controls .soundtrack:not(.on) .vinyl svg {translate:.5px 0}
+.scene-controls .track-info {display:grid;text-align:left;gap:4px;white-space:nowrap}
+.track-info .track-meter {display:flex;align-items:center;justify-content:space-between;gap:5px;height:11px;color:var(--wave)}
+.track-info .audio-bars {height:10px;display:flex;gap:1px;align-items:center;flex:1}
+.audio-bars i {width:1.5px;border-radius:2px;background:currentColor;transform:scaleY(.67)}
+.playhead {font-size:10px;letter-spacing:.02em;font-weight:650;font-variant-numeric:tabular-nums}
+.soundtrack.on .vinyl::before {animation:playRecord 3s linear infinite}
+.soundtrack.on .audio-bars i {animation:barBeat .46s ease-in-out infinite alternate}
+.soundtrack.on .audio-bars i:nth-child(3n) {animation-duration:.32s}
+@keyframes playRecord {to{transform:rotate(360deg)}}
+@keyframes barBeat {from{transform:scaleY(.25)} to{transform:scaleY(.95)}}
+.night .scene-controls button.soundtrack {
+  --wave:#86f8ff;
+  --disc:#ff99de;
+  color:#fff4fe;
+  background:linear-gradient(110deg,#2c2358c7,#421e55ba 55%,#163259d4);
+  border-color:#ff9eef8a;
+  box-shadow:inset 0 1px 1px #ffd9ff38,0 0 15px #e139ee29;
+}
+.night .scene-controls button.soundtrack.on {
+  border-color:#76faff;
+  box-shadow:0 0 18px #41f6ff38,inset 0 1px 12px #73c8fb25;
+}
+.interactive .extra .soundtrack .playhead {font-size:12px}
+@media(max-width:599px) {
+  .interactive .extra .scene-controls button.soundtrack {
+    font-size:.975rem;padding:5px 6px;gap:5px;min-height:45px;border-radius:13px;
+  }
+  .interactive .extra .scene-controls .soundtrack .vinyl {height:27px}
+  .interactive .extra .scene-controls .soundtrack .vinyl svg {width:9px;height:9px}
+  .interactive .extra .scene-controls .audio-bars i:nth-child(n+12) {display:none}
+  .home-bottom .scene-controls .soundtrack {width:125px;min-height:46px;gap:7px;padding:5px}
+  .home-bottom .scene-controls .soundtrack .vinyl {height:30px}
+}
+@media(min-width:600px) {
+  .interactive .scene-controls button.soundtrack {border-radius:15px}
+}
+@media print {
+  .soundtrack {display:none!important}
+}

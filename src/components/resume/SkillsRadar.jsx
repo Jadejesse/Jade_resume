@@ -4,32 +4,34 @@ import { skills } from '../../data/skills.js';
 
 Chart.register(RadarController, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
-const LABELS = skills.map((skill) => skill.radarLabel || skill.label);
+const LABELS = ['Azure', 'Defender', ['Incident','response'], 'Python', 'AWS', 'Systems', 'Networks', 'SQL'];
 const DATA = skills.map((skill) => skill.value);
 const accessibleSummary = skills.map((skill) => `${skill.label}: ${skill.value}%`).join(', ');
 
-const chartFrameStyle = {
-  width: 'min(500px, 100%)',
-  aspectRatio: '1 / 1',
-};
-
-const getCssColor = (name, fallback) => {
-  const value = window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return value || fallback;
-};
-
-export default function SkillsRadar() {
+export default function SkillsRadar({dark, motion}) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     if (!canvasRef.current) return undefined;
 
-    const cyan = getCssColor('--cp-cyan', '#00e5ff');
-    const text = getCssColor('--cp-text', '#b2ebf2');
-    const muted = getCssColor('--cp-muted', 'rgba(178, 235, 242, 0.58)');
-    const border = getCssColor('--cp-border', 'rgba(0, 229, 255, 0.28)');
+    const css = window.getComputedStyle(canvasRef.current);
+    const cyan = css.getPropertyValue('--highlight').trim();
+    const border = css.getPropertyValue('--grid').trim();
+    const text = '#ffffff';
+    const muted = '#afbfcc';
 
+    const frame = canvasRef.current.parentElement;
     const chart = new Chart(canvasRef.current, {
+      plugins: [{
+        id: 'alignSweep',
+        afterLayout(c) {
+          const r = c.scales.r;
+          if (!r) return;
+          frame.style.setProperty('--sweep-x', r.xCenter + 'px');
+          frame.style.setProperty('--sweep-y', r.yCenter + 'px');
+          frame.style.setProperty('--sweep-size', (r.drawingArea * 1.84) + 'px');
+        }
+      }],
       type: 'radar',
       data: {
         labels: LABELS,
@@ -38,13 +40,22 @@ export default function SkillsRadar() {
             label: 'Technical Skills',
             data: DATA,
             fill: true,
-            backgroundColor: 'rgba(101, 214, 255, 0.2)',
-            borderColor: '#2fc9f4',
-            borderWidth: 3,
-            pointBackgroundColor: '#2fc9f4',
-            pointBorderColor: '#fff',
+            backgroundColor: ({chart}) => {
+              const radius = chart.scales?.r?.drawingArea;
+              if (!radius) return 'rgba(43,196,179,.2)';
+              const { xCenter: x, yCenter: y } = chart.scales.r;
+              const fill = chart.ctx.createRadialGradient(x, y, 0, x, y, radius);
+              fill.addColorStop(0, dark ? '#7367fc12' : '#cbff642e');
+              fill.addColorStop(.58, dark ? '#30f6db27' : '#37ea824a');
+              fill.addColorStop(1, dark ? '#56ffbc7a' : '#00c67b85');
+              return fill;
+            },
+            borderColor: cyan,
+            borderWidth: 2,
+            pointBackgroundColor: dark ? '#e5fff8' : cyan,
+            pointBorderColor: dark ? '#45ffbd' : '#fff',
             pointHoverBackgroundColor: '#fff',
-            pointHoverBorderColor: '#2fc9f4',
+            pointHoverBorderColor: cyan,
             pointRadius: 5,
             pointHoverRadius: 7,
           },
@@ -52,6 +63,7 @@ export default function SkillsRadar() {
       },
       options: {
         responsive: true,
+        animation: motion ? {duration: 800} : false,
         maintainAspectRatio: false,
         scales: {
           r: {
@@ -59,9 +71,9 @@ export default function SkillsRadar() {
             grid: { color: border },
             pointLabels: {
               color: cyan,
-              font: { family: "'Rajdhani', 'Segoe UI', sans-serif", size: 15, weight: '700' },
+              font: { family: "'Rajdhani', 'Segoe UI', sans-serif", size: 14, weight: '700' },
             },
-            ticks: { display: false, backdropColor: 'transparent', color: muted, font: { size: 12 } },
+            ticks: { stepSize: 20, display: false, backdropColor: 'transparent', color: muted, font: { size: 12 } },
             suggestedMin: 0,
             suggestedMax: 100,
           },
@@ -80,23 +92,18 @@ export default function SkillsRadar() {
     });
 
     return () => chart.destroy();
-  }, []);
+  }, [dark,motion]);
 
   return (
-    <div className="radar-container">
-      <h3 style={{ textAlign: 'center', margin: '30px 0 20px', color: '#04293a' }}>Skills Radar Chart</h3>
-      <div style={chartFrameStyle}>
-        <canvas
-          id="skillsRadar"
-          ref={canvasRef}
-          width="400"
-          height="400"
-          role="img"
-          aria-label={`Technical skills radar chart. ${accessibleSummary}`}
-        >
-          {accessibleSummary}
-        </canvas>
-      </div>
-    </div>
+    <canvas
+      id="skillsRadar"
+      ref={canvasRef}
+      width="400"
+      height="400"
+      role="img"
+      aria-label={`Technical skills radar chart. ${accessibleSummary}`}
+    >
+      {accessibleSummary}
+    </canvas>
   );
 }

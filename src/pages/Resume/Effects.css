@@ -1,0 +1,291 @@
+.ambient-depth,
+.ambient-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-depth {
+  opacity: 0.62;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(174, 233, 255, 0.26), transparent 24%),
+    radial-gradient(circle at 78% 18%, rgba(184, 167, 255, 0.16), transparent 26%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.09) 45%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: ambientLightMove 20s ease-in-out infinite alternate;
+}
+
+.ambient-dust {
+  opacity: 0.34;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.78) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(174,233,255,0.70) 0 1px, transparent 1.8px);
+  background-size: 120px 120px, 180px 180px;
+  background-position: 0 0, 42px 62px;
+  filter: blur(0.2px);
+  animation: dustDrift 34s linear infinite;
+}
+
+@keyframes ambientLightMove {
+  0% { transform: translate3d(-18px, -8px, 0); opacity: 0.42; }
+  50% { opacity: 0.66; }
+  100% { transform: translate3d(24px, 14px, 0); opacity: 0.50; }
+}
+
+@keyframes dustDrift {
+  0% { background-position: 0 0, 42px 62px; transform: translateY(0); }
+  100% { background-position: 120px 180px, 222px 242px; transform: translateY(-24px); }
+}
+
+.konami-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+}
+.interactive .konami-fx {
+  animation: konamiHue 3s linear infinite;
+}
+@keyframes konamiHue {
+  0%   { -webkit-backdrop-filter: hue-rotate(0deg);   backdrop-filter: hue-rotate(0deg); }
+  100% { -webkit-backdrop-filter: hue-rotate(360deg); backdrop-filter: hue-rotate(360deg); }
+}
+
+.interactive:has(> .konami-fx) .card {
+  animation: rainbowCard 2s ease-in-out infinite;
+}
+
+@keyframes rainbowCard {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(2deg); }
+  75% { transform: translateY(-10px) rotate(-2deg); }
+}
+
+/* The hit target stays still even during rapid presses and touch input. */
+.avatar {position:relative;user-select:none;-webkit-touch-callout:none}
+.avatar img {pointer-events:none}
+.party-image-overlay {
+  position:fixed;inset:0;padding:0;margin:0;border:0;
+  width:100%;height:100%;max-height:none;max-width:none;
+  color:#eefbff;background:transparent;overscroll-behavior:contain;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.party-image-overlay[open] {display:grid;place-items:center}
+.party-image-overlay::backdrop {background:#010616d9;backdrop-filter:blur(7px)}
+.party-image-overlay[open] .party-image {
+  grid-area:1/1;max-width:88vw;max-height:80svh;
+  object-fit:contain;border:2px solid #b0f4ff;border-radius:18px;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  box-shadow:0 0 38px #5af2ff70,0 0 80px #ac73ff52;
+  animation:imageFadeIn .24s ease-out;
+}
+.party-image-overlay [role=status] {grid-area:1/1}
+.party-close {
+  position:fixed;z-index:1;right:max(18px,env(safe-area-inset-right));
+  top:max(18px,env(safe-area-inset-top));width:46px;height:46px;
+  background:#061629;border:1px solid #87f6ff;border-radius:50%;display:grid;place-items:center;
+}
+.party-close:hover {background:#195467}
+@keyframes imageFadeIn {
+  from {opacity:.7;transform:scale(.97)}
+  to {opacity:1;transform:scale(1)}
+}
+@media print{.party-image-overlay[open]{display:none}}
+
+/* Overlap the accessible text and its visible, typed copy to reserve the final height. */
+.main-title {display:grid;grid-template-columns:minmax(0,1fr)}
+.main-title > span {grid-area:1/1}
+.role-reserve {opacity:0;pointer-events:none;user-select:none}
+.interactive:not([data-quality="off"]) .role-typed::after {
+  content:"";display:inline-block;vertical-align:-.13em;width:2px;height:1em;
+  background:currentColor;margin-right:-2px;
+  animation:blink 1s step-end infinite;
+}
+@media print{
+  .role-reserve {opacity:1}
+  .role-typed {display:none}
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+/* Konami Code Progress Indicator */
+.konami-progress {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(174,233,255,0.95));
+  backdrop-filter: blur(15px);
+  padding: 20px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(14,165,216,0.4);
+  z-index: 99999;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-dark);
+  border: 3px solid rgba(14,165,216,0.5);
+  animation: konamiPulse 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes konamiPulse {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a1929, #1a2332, #0d1b2a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-logo {
+  font-size: 72px;
+  font-weight: 900;
+  color: #aee9ff;
+  text-shadow: 0 0 30px rgba(174, 233, 255, 0.8),
+               0 0 60px rgba(101, 214, 255, 0.6);
+  animation: logoGlow 2s ease-in-out infinite;
+  margin-bottom: 30px;
+}
+
+@keyframes logoGlow {
+  0%, 100% { 
+    transform: scale(1);
+    text-shadow: 0 0 30px rgba(174, 233, 255, 0.8),
+                 0 0 60px rgba(101, 214, 255, 0.6);
+  }
+  50% { 
+    transform: scale(1.08);
+    text-shadow: 0 0 50px rgba(174, 233, 255, 1),
+                 0 0 100px rgba(101, 214, 255, 0.8);
+  }
+}
+
+.loading-bar-container {
+  width: 300px;
+  height: 6px;
+  background: rgba(174, 233, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #aee9ff, #65d6ff, #0ea5d8);
+  border-radius: 10px;
+  animation: loadingProgress 2.2s ease-out forwards;
+  box-shadow: 0 0 20px rgba(174, 233, 255, 0.8);
+}
+
+@keyframes loadingProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.loading-text {
+  margin-top: 20px;
+  color: #aee9ff;
+  font-size: 16px;
+  font-weight: 600;
+  animation: loadingTextFade 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingTextFade {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@media (max-width: 768px) {
+  .loading-logo {
+    font-size: 48px;
+  }
+  
+  .loading-bar-container {
+    width: 200px;
+  }
+}
+:root {
+  --cp-bg:      #030d1a;
+  --cp-panel:   rgba(2, 12, 30, 0.90);
+  --cp-cyan:    #00e5ff;
+  --cp-magenta: #e040fb;
+  --cp-green:   #00e676;
+  --cp-text:    #b2ebf2;
+  --cp-muted:   rgba(178, 235, 242, 0.58);
+  --cp-border:  rgba(0, 229, 255, 0.28);
+  --cp-glow-c:  rgba(0, 229, 255, 0.45);
+  --cp-glow-m:  rgba(224, 64, 251, 0.40);
+}
+
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  animation: crtFlicker 7s step-end infinite;
+}
+
+@keyframes crtFlicker {
+  0%, 91%, 93%, 97%, 100% { opacity: 1; }
+  92%  { opacity: 0.84; }
+  94%  { opacity: 0.94; }
+  96%  { opacity: 0.90; }
+  98%  { opacity: 0.96; }
+}
+.loading-screen {
+  background-color: var(--cp-bg) !important;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px) !important;
+  background-size: 40px 40px !important;
+}
+
+.loading-logo {
+  font-family: 'Orbitron', sans-serif !important;
+  color: var(--cp-cyan) !important;
+  text-shadow: 0 0 30px var(--cp-cyan), 0 0 60px var(--cp-glow-c) !important;
+}
+
+.loading-bar-container {
+  background: rgba(0, 229, 255, 0.10) !important;
+  border: 1px solid rgba(0, 229, 255, 0.22) !important;
+  border-radius: 2px !important;
+}
+
+.loading-bar {
+  background: linear-gradient(90deg, var(--cp-cyan), var(--cp-magenta)) !important;
+  box-shadow: 0 0 18px var(--cp-cyan), 0 0 10px var(--cp-glow-m) !important;
+  border-radius: 2px !important;
+}
+
+.loading-text {
+  color: var(--cp-cyan) !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+}

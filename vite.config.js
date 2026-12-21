@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/Jade_resume/',
+  base: globalThis.process.env.GITHUB_ACTIONS ? '/Jade_resume/' : '/',
   plugins: [react()],
   build: {
     rollupOptions: {

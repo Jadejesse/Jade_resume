@@ -10,3 +10,6 @@ yarn-debug.log*
 yarn-error.log*
 *.bak
 *#
+preview-sizes.html
+
+local/

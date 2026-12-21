@@ -1,209 +1,136 @@
-import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { profile } from '../../data/profile.js';
-import { skills } from '../../data/skills.js';
-import { experience } from '../../data/experience.js';
-import { usePageStyle } from '../../hooks/usePageStyle.js';
-import { useScrollReveal } from '../../hooks/useScrollReveal.js';
-import { useTypewriter } from '../../hooks/useTypewriter.js';
-import { useAvatarEasterEgg } from '../../hooks/useAvatarEasterEgg.js';
-import { scrollToHash } from '../../utils/scrollToHash.js';
-import ThreeBackground from '../../components/effects/ThreeBackground.jsx';
-import CyberpunkFx from '../../components/effects/CyberpunkFx.jsx';
-import ResumeParticles from '../../components/effects/ResumeParticles.jsx';
-import ResumeMusic from '../../components/effects/ResumeMusic.jsx';
-import DarkModeToggle from '../../components/effects/DarkModeToggle.jsx';
+import {useEffect,useState} from 'react';
+import {Link,useLocation} from 'react-router-dom';
+import {ChevronDown, Sun, Moon, UserRound, BriefcaseBusiness, Cpu, Download, Mail, Phone, Linkedin, Github, CodeXml, Gamepad2, MapPin, GraduationCap, Award, ExternalLink} from 'lucide-react';
+import {profile} from '../../data/profile.js';
+import {projects} from '../../data/projects.js';
+import {useScrollReveal} from '../../hooks/useScrollReveal.js';
+import {useTypewriter} from '../../hooks/useTypewriter.js';
+import ProfileSkyline from '../../components/resume/ProfileSkyline.jsx';
+import Avatar from '../../components/resume/Avatar.jsx';
+import {useResumeNavigation} from '../../hooks/useResumeNavigation.js';
+import {Brand,cv} from '../../components/common/Brand.jsx';
+import Music from '../../components/common/Music.jsx';
+import Nameplate from '../../components/effects/Nameplate.jsx';
+import { useVisualQuality } from '../../hooks/useVisualQuality.js';
+import { sectionColors } from '../../config/effects.config.js';
+import Decorations from '../../components/effects/Decorations.jsx';
 import KonamiEasterEgg from '../../components/effects/KonamiEasterEgg.jsx';
-import ClickSound from '../../components/effects/ClickSound.jsx';
 import LoadingScreen from '../../components/effects/LoadingScreen.jsx';
-import SkillsRadar from '../../components/resume/SkillsRadar.jsx';
+import Experience from '../../components/resume/Experience.jsx';
+import Skills from '../../components/resume/Skills.jsx';
+import '@fontsource/rajdhani/latin-500.css';
+import '@fontsource/rajdhani/latin-600.css';
+import './Effects.css';
+import './Resume.css';
+import './Neon.css';
+import './Typography.css';
+import './MobileNavigation.css';
+import './Daylight.css';
 
-const base = import.meta.env.BASE_URL;
-
-// The consolidated legacy stylesheet is mounted only for this route so its
-// global selectors cannot leak into Home.
-const RESUME_STYLE = 'legacy/resume.css';
-
-const navCards = [
-  { href: '#about', icon: '👩‍💻', title: 'About Me', desc: 'Quick intro and profile' },
-  { href: '#skills', icon: '🛠️', title: 'Skills', desc: 'Tech stack & strengths' },
-  { href: '#experience', icon: '💼', title: 'Experience', desc: 'Work & projects' },
-  { href: '#contact', icon: '📬', title: 'Contact', desc: 'Get in touch' },
-];
-
-export default function Resume() {
-  const location = useLocation();
-  usePageStyle(RESUME_STYLE);
-  useScrollReveal();
-  useTypewriter('.main-title', profile.role);
-  useAvatarEasterEgg();
-
-  useEffect(() => {
-    if (!location.hash) return undefined;
-    const timer = window.setTimeout(() => scrollToHash(location.hash), 0);
-    return () => window.clearTimeout(timer);
-  }, [location.hash]);
-
-  useEffect(() => {
-    document.title = 'Jade Chen - Online Resume';
-    document.body.classList.add('resume-page');
-    // Legacy style.css pins html+body to height:100%, which lets body's overflow
-    // propagate to the viewport and traps the page so anchor scrolling /
-    // scrollIntoView can't move it. Setting html overflow:hidden makes <body>
-    // itself the scroll container (it already has height:100vh + overflow-y:auto),
-    // which unlocks scrolling. Fixed backgrounds stay put (body has no filter).
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.classList.remove('resume-page');
-      document.documentElement.style.overflow = previousHtmlOverflow;
-    };
-  }, []);
-
-  return (
-    <>
-      <Link
-        className="skip-link"
-        to="/resume#main-content"
-        onClick={() => window.setTimeout(() => scrollToHash('#main-content'), 0)}
-      >
-        Skip to main content
-      </Link>
-      <LoadingScreen />
-      <div className="bg-anim" aria-hidden="true" />
-      <div className="ambient-depth" aria-hidden="true" />
-      <div className="ambient-dust" aria-hidden="true" />
-      <div className="konami-fx" aria-hidden="true" />
-      <ThreeBackground />
-      <CyberpunkFx />
-      <ResumeParticles />
-
-      <header className="hero">
-        <div className="hero-inner">
-          <button type="button" className="avatar" aria-label="Activate avatar surprise">
-            <img src={`${base}${profile.avatar}`} alt={profile.name} className="avatar-img" />
-          </button>
-          <div className="hero-text">
-            <h1>{profile.name}</h1>
-            <p className="role main-title">{profile.role}</p>
-          </div>
+const links=['About','Experience','Skills','Projects','Education','Contact'];
+const sectionIcons = {About:UserRound, Experience:BriefcaseBusiness, Skills:Cpu, Projects:CodeXml, Education:GraduationCap, Contact:Mail};
+const {contact, certificates}=profile;
+function RoleTitle({enabled}) {
+  const typed = useTypewriter(profile.role, enabled);
+  return <p className="main-title">
+    <span className="role-reserve">{profile.role}</span>
+    <span className="role-typed" aria-hidden="true">{typed}</span>
+  </p>
+}
+function Section({name,title,children,motion}){
+  const id = name.toLowerCase();
+  const [ref,show] = useScrollReveal(motion);
+  const [night,day] = sectionColors[id];
+  return <section ref={ref} className={'sheet card'+(show?' revealed':'')} id={id}
+    style={{'--neon-night':night,'--neon-day':day}}>
+    <h2>{title || name}</h2>{children}
+  </section>;
+}
+export default function Resume(){
+  const {hash}=useLocation();
+  const path='/resume';
+  const [dark,setDark]=useState(()=>{try{return localStorage.getItem('darkMode')!=='false'}catch{return true}});
+  const quality = useVisualQuality();
+  const motion = quality !== 'off';
+  useEffect(()=>{
+    document.title=profile.name+' · Interactive Resume';
+    window.scrollTo({top:0,behavior:'instant'});
+  },[]);
+  const navigation = useResumeNavigation(hash, quality === 'light');
+  const current = links.find(label => '#'+label.toLowerCase() === navigation.active) || 'About';
+  function toggle(){
+    setDark(!dark);
+    try{localStorage.setItem('darkMode',String(!dark))}catch{/* Private storage disabled. */}
+  }
+  return <div className={'resume interactive '+(dark?'night':'day')} data-quality={quality} data-scrolling={navigation.scrolling || undefined}>
+    <LoadingScreen/>
+    <Decorations quality={quality} activity={navigation.activity} day={!dark}/>
+    <KonamiEasterEgg motion={motion}/>
+    <Link className="skip-link" to={path+'#about'} onClick={()=>{if(hash==='#about')navigation.jump(hash)}}>Skip to main content</Link>
+    <header className={'bar-top' + (navigation.small ? ' compact-nav' : '')}>
+      <div className="bar-inner">
+        <Brand/>
+        <button type="button" className="current-section" onClick={navigation.expand}
+          style={{'--current':sectionColors[current.toLowerCase()][dark?0:1]}}
+          aria-label={'Show sections, current section ' + current} aria-controls="resume-sections" aria-expanded={!navigation.small}>
+          {current}<ChevronDown size={16} aria-hidden="true"/>
+        </button>
+        <nav id="resume-sections" aria-label="Resume sections">{links.map(label=>{
+          const h='#'+label.toLowerCase();
+          const Icon=sectionIcons[label];
+          return <Link key={h} style={{'--key-color':sectionColors[label.toLowerCase()][dark?0:1]}} aria-current={navigation.active===h?'location':undefined} to={path+h} onClick={()=>{if(hash===h)navigation.jump(h)}}><Icon aria-hidden="true" size={20}/>{label}</Link>
+        })}</nav>
+        <div className="bar-tools">
+          <button onClick={toggle} aria-pressed={dark} title={dark?'Use light theme':'Use dark theme'} aria-label={dark?'Use light theme':'Use dark theme'}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>
         </div>
-        <nav className="card-grid" aria-label="Resume sections">
-          {navCards.map((card) => (
-            <Link
-              className="card-cute"
-              to={`/resume${card.href}`}
-              key={card.href}
-              onClick={() => window.setTimeout(() => scrollToHash(card.href), 0)}
-            >
-              <div className="card-cute-icon" aria-hidden="true">{card.icon}</div>
-              <div className="card-cute-title">{card.title}</div>
-              <div className="card-cute-desc">{card.desc}</div>
-            </Link>
-          ))}
-        </nav>
-      </header>
-
-      <aside className="easter-egg-hints" aria-label="Hidden features">
-        <div className="hint-title">✨ Hidden Features ✨</div>
-        <div className="hint-items">
-          <Link to="/" className="hint-item hint-home-btn">
-            <span className="hint-icon" aria-hidden="true">🏠</span>
-            <span className="hint-text">Back to Home Page</span>
-          </Link>
-          <div className="hint-item">
-            <span className="hint-icon" aria-hidden="true">🎮</span>
-            <span className="hint-text">Try Konami Code: ↑↑↓↓←→←→BA</span>
-          </div>
-          <div className="hint-item">
-            <span className="hint-icon" aria-hidden="true">🎉</span>
-            <span className="hint-text">Click avatar 10 times for surprise!</span>
-          </div>
-          <div className="hint-item">
-            <span className="hint-icon" aria-hidden="true">🌙</span>
-            <span className="hint-text">Toggle dark mode (top right)</span>
-          </div>
-          <div className="hint-item">
-            <span className="hint-icon" aria-hidden="true">💬</span>
-            <span className="hint-text">Check the console (F12)</span>
-          </div>
+      </div>
+    </header>
+    <main className="resume-grid">
+      <aside className="identity">
+        <ProfileSkyline day={!dark}/>
+        <Avatar/>
+        <div className="identity-copy">
+          <Nameplate name={profile.name}/>
+          <RoleTitle enabled={motion}/>
+          <div className="address"><MapPin size={16}/>{profile.location}</div>
         </div>
+        <div className="id-actions"><a className="save" href={cv} download="Jade-Chen-CV.pdf"><Download size={17}/>Download CV</a>
+          <a aria-label="Email Jade" title="Email Jade" href={'mailto:'+contact.email}><Mail size={19}/></a>
+        </div>
+        <div className="extra"><div className="scene-controls"><Music/></div>
+          <details><summary aria-label="Hidden features"><Gamepad2 size={17}/><span className="feature-label">Hidden features</span><span className="feature-short">Extras</span></summary>
+            <p>Click the avatar 10 times, or try the Konami code on your keyboard.</p><kbd>↑ ↑ ↓ ↓ ← → ← → B A</kbd>
+          </details></div>
       </aside>
-
-      <main id="main-content">
-        <section id="about" className="card">
-        <h2>About Me</h2>
-        {profile.summary.map((paragraph) => (
-          <p className="about-text" key={paragraph.slice(0, 24)}>{paragraph}</p>
-        ))}
-        </section>
-
-        <section id="contact" className="card">
-        <h2>Contact</h2>
-        <ul className="contact-list">
-          <li><strong>Email:</strong> <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a></li>
-          <li><strong>Phone:</strong> <a href={`tel:${profile.contact.phone.replace(/\s/g, '')}`}>{profile.contact.phone}</a></li>
-          <li><strong>LinkedIn:</strong> <a href={profile.contact.linkedin} target="_blank" rel="noreferrer">{profile.contact.linkedin.replace('https://www.', '')}</a></li>
-          <li><strong>GitHub:</strong> <a href={profile.contact.github} target="_blank" rel="noreferrer">{profile.contact.github.replace('https://', '')}</a></li>
-        </ul>
-        </section>
-
-        <section id="skills" className="card">
-        <h2>Skills</h2>
-        <div className="skills-grid">
-          {skills.map((skill) => (
-            <div className="skill" key={skill.label}>
-              <div className="skill-head"><span>{skill.label}</span><span className="percent">0%</span></div>
-              <div
-                className="bar"
-                data-percent={skill.value}
-                role="progressbar"
-                aria-label={skill.label}
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow={skill.value}
-              >
-                <div className="fill" />
-              </div>
-            </div>
-          ))}
-        </div>
-        <SkillsRadar />
-        </section>
-
-        <section id="experience" className="card">
-        <h2>Experience</h2>
-        {experience.map((job) => (
-          <div className="job card-light" key={`${job.company}-${job.period}`}>
-            <h3>{job.role} - {job.company}</h3>
-            <p className="muted">{job.period} | {job.location}</p>
-            <ul>
-              {job.highlights.map((item) => (
-                <li key={item.slice(0, 24)}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        </section>
-
-        <section id="education" className="card">
-        <h2>Education</h2>
-        {profile.education.map((item) => (
-          <p className="edu-detail" key={item.school}>
-            {item.degree}, {item.school}, {item.location}, {item.year}
-          </p>
-        ))}
-        </section>
-      </main>
-
-      <footer>
-        <p>© {new Date().getFullYear()} {profile.name}</p>
-      </footer>
-
-      <ResumeMusic />
-      <DarkModeToggle />
-      <KonamiEasterEgg />
-      <ClickSound />
-    </>
-  );
+      <div ref={navigation.columns} className="sections">
+        <Section motion={motion} name="About" title="About Me">{profile.summary.map(t=><p key={t}>{t}</p>)}</Section>
+        <Section motion={motion} name="Experience"><Experience motion={motion}/></Section>
+        <Section motion={motion} name="Skills"><Skills dark={dark} motion={motion}/></Section>
+        <Section motion={motion} name="Projects">{projects.map(proj=>
+          <a className="project-row" key={proj.repo} href={contact.github+'/'+proj.repo} target="_blank" rel="noreferrer">
+            <CodeXml size={22}/><div><h3>{proj.name}</h3><p>{proj.summary}</p><span>{proj.stack}</span></div><Github size={19}/>
+          </a>)}</Section>
+        <Section motion={motion} name="Education" title="Education & certifications">
+          {profile.education.map(e=><div className="qualification" key={e.school}>
+            <GraduationCap size={22} aria-hidden="true"/>
+            <div><h3>{e.degree}</h3><p>{e.school} · {e.location}</p></div>
+            <span>{e.year}</span>
+          </div>)}
+          {certificates.map(cert=><a className="qualification" href={cert.url} key={cert.code}
+            target="_blank" rel="noreferrer" title="View certification details on Microsoft Learn">
+            <Award size={22} aria-hidden="true"/>
+            <div><h3>{cert.name}</h3><p>{cert.issuer} · {cert.code}</p></div>
+            <ExternalLink size={17} aria-hidden="true"/>
+          </a>)}
+        </Section>
+        <Section motion={motion} name="Contact"><div className="connections">
+          <a href={'mailto:'+contact.email}><Mail size={18}/>{contact.email}</a>
+          <a href={'tel:'+contact.phone.replace(/\s/g,'')}><Phone size={18}/>{contact.phone}</a>
+          <a target="_blank" rel="noreferrer" href={contact.linkedin}><Linkedin size={18}/>LinkedIn</a>
+          <a target="_blank" rel="noreferrer" href={contact.github}><Github size={18}/>GitHub</a>
+        </div></Section>
+        <footer><Link to="/">Back to home</Link><span>© {new Date().getFullYear()} {profile.name}</span></footer>
+      </div>
+    </main>
+  </div>
 }

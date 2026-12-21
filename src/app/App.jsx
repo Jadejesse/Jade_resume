@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import ClickSound from '../components/effects/ClickSound.jsx';
 
 const Home = lazy(() => import('../pages/Home/Home.jsx'));
 const Resume = lazy(() => import('../pages/Resume/Resume.jsx'));
@@ -11,6 +12,7 @@ function RouteFallback() {
 export default function App() {
   return (
     <Suspense fallback={<RouteFallback />}>
+      <ClickSound />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/index.html" element={<Home />} />

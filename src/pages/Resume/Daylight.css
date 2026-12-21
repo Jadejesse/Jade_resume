@@ -1,0 +1,136 @@
+/* The cyan/pink loading sequence and the printed document keep their colors. */
+@media screen {
+  .interactive.day {
+    --ink:#042e27;
+    --soft:#123e35;
+    --highlight:#005e43;
+    --grid:#007c5542;
+    --hover:#00bd7820;
+    --toolbar:rgba(224,255,237,.91);
+    --pane:rgba(237,255,245,.84);
+    --laser:#30ff94;
+    --lime:#c7ff61;
+    background:#158e70;
+  }
+  .day ::selection {color:#fff;background:#055a42}
+  .day :focus-visible {outline-color:#007a49}
+  .interactive.day .sky-layer {
+    background-image:
+      linear-gradient(135deg,#005047ad,#15b76b73 38%,#00584a9c 70%,#034434d6),
+      linear-gradient(127deg,#00ec8a,#22ce68 39%,#00ad81 68%,#24d650),
+      var(--wall);
+    background-blend-mode:normal,color,normal;
+  }
+  .day .ambient-depth {
+    background:
+      radial-gradient(ellipse at 11% 8%,#abff61bd,transparent 36%),
+      radial-gradient(ellipse at 83% 31%,#42ffd9a3,transparent 49%),
+      radial-gradient(ellipse at 37% 85%,#3ffb72ab,transparent 40%);
+  }
+  .day .stardust i {color:#ddfff5}
+  .day .stardust i:nth-child(3n) {color:var(--lime)}
+  .day .stardust b {background:linear-gradient(90deg,#fff,var(--lime) 10%,transparent 85%)}
+  .day .sky-glints i {filter:drop-shadow(0 0 4px white) drop-shadow(0 0 10px #0dff78)}
+  .day .sky-glints i:nth-child(2n) {filter:drop-shadow(0 0 7px #edff82)}
+  .day .brand-spark {background:linear-gradient(125deg,#00874a,#0dd975)}
+  .interactive.day .bar-inner nav a[aria-current] {
+    color:#003e30;
+    background:linear-gradient(112deg,#b5ffa4,#55fbb5);
+    box-shadow:inset 0 1px #f3ffe8,0 0 14px #14ff8480;
+  }
+  .day .bar-tools button {color:var(--highlight)}
+  .day .bar-tools button svg {filter:drop-shadow(0 0 4px #43ef92)}
+  .interactive.day .identity,.interactive.day .sheet {
+    border-color:#adffda;
+    box-shadow:0 10px 29px #002c2540,0 0 16px #34ffac68,
+               inset 0 1px 0 white,inset 0 -1px 1px #38ec9ecc;
+  }
+  .interactive.day .sheet {
+    background:
+      radial-gradient(ellipse 28rem 10rem at top left,#9cffa87d,transparent 87%),
+      linear-gradient(119deg,#edfff6df,var(--pane) 44%,#e3fff3c9 85%,#b8ffddbf);
+  }
+  .interactive.day #experience {--pane:rgba(240,255,247,.93)}
+  @supports (mask-composite:exclude) {
+    .interactive.day .sheet::before {
+      background-image:linear-gradient(125deg,#fff,var(--laser) 9%,transparent 20% 41%,#fff 56%,var(--laser) 71%,transparent 80%,var(--lime));
+    }
+  }
+  .interactive.day .sheet h2 {
+    color:#005439;
+    text-shadow:0 1px white,0 0 9px #36ff9a95,0 0 19px #4aff9963;
+  }
+  .interactive.day .sheet h2::before {background:#00a15b}
+  .interactive.day .sheet h3 {color:#005039}
+  .day .sheet :is(.qualification,.connections,.project-row) svg {filter:drop-shadow(0 0 4px #1af99385)}
+  .day .sheet .position::after {background:linear-gradient(#00a46b,#14e084 54%,transparent)}
+  .day .illuminated.position::before {background:#00a55f;box-shadow:0 0 0 4px #02e9892e,0 0 8px #05fa92}
+  .interactive.day .skill-row i {
+    background:linear-gradient(90deg,#00735e,#00d889 60%,#87f442);
+    box-shadow:0 0 7px #00dd75a6;
+  }
+  .interactive.day .identity {
+    background:
+      linear-gradient(151deg,#d6ffe6c9,#f3fff3e8 44%,#d7ffefc9 81%,#adffd6d4);
+  }
+  .day .profile-city {background:linear-gradient(#026555,transparent 95%)}
+  .interactive.day .tower-lights {filter:drop-shadow(0 0 3px #e5ff62)}
+  .interactive.day .avatar {
+    border-color:#b9ffbc;
+    background:#00392b;
+    box-shadow:0 0 16px #07ff9b,0 0 28px #1eff9c80;
+    animation:jadeAura 4s ease-in-out infinite alternate;
+  }
+  .interactive.day .avatar::before {
+    background:conic-gradient(transparent 0 5%,#f4ffb8 6%,#89ff0b 19%,transparent 22% 30%,#e7ffee 32% 48%,
+      transparent 50% 56%,#4bffe3 58%,#15ff85 78%,transparent 80% 85%,#efff91 86% 98%,transparent 99%);
+  }
+  .interactive.day .identity .nameplate {
+    color:#004833;
+    text-shadow:0 1px #fff,0 0 5px #72ffb3,0 0 14px #00f48991;
+  }
+  .interactive.day:not([data-quality=off]) .name-ink {animation:neonBreath 5.6s ease-in-out infinite}
+  .interactive.day[data-quality=light][data-scrolling] :is(.avatar,.name-ink) {animation-play-state:paused}
+  .interactive.day .main-title {color:#005c43;text-shadow:0 0 6px #92ffd0}
+  .interactive.day .role-typed::after {background:#00ae65;box-shadow:0 0 7px #13df82}
+  .day .id-actions .save {
+    color:#002e20;
+    background:linear-gradient(110deg,#b4ff6d,#41f798 51%,#39f7cb);
+    box-shadow:inset 0 1px #f3ffeb99,0 3px 16px #0ddd8266;
+  }
+  .interactive.day .identity .extra::after {
+    background-image:linear-gradient(90deg,transparent 40%,#0af18b 47%,white 50%,#baff22 56%,transparent 63%);
+    filter:drop-shadow(0 0 3px #08f97c);
+  }
+  .interactive.day .scene-controls button.soundtrack {
+    --wave:#005537;--disc:#51ffa8;
+    background:linear-gradient(110deg,#eafff0,#adffd2);
+    border-color:#00a85b7d;
+  }
+  .day .scene-controls button.soundtrack.on {box-shadow:0 0 17px #00ed8a80}
+  .day .party-image-overlay[open] .party-image {
+    border-color:#b6ffdf;
+    box-shadow:0 0 38px #18ff9b85,0 0 80px #77ff6d52;
+  }
+  .day .party-close {background:#033a2c;border-color:var(--laser)}
+}
+@keyframes jadeAura {
+  to {border-color:#ebff9c;box-shadow:0 0 18px #acff47,0 0 32px #3dffad73}
+}
+@media screen and (min-width:981px) {
+  .day .bar-inner>* {border-color:#aeffd6;box-shadow:0 4px 20px #00493447,inset 0 1px white}
+  .day .bar-inner nav svg {filter:drop-shadow(0 0 4px #21ff8d77)}
+}
+@media screen and (max-width:980px) {
+  .interactive.day .profile-city {
+    opacity:.88;
+    mask-image:linear-gradient(90deg,#000 4%,transparent min(42%,155px));
+  }
+  @supports (mask-composite:intersect) {
+    .interactive.day .profile-city {
+      mask-image:linear-gradient(90deg,#000 4%,transparent min(42%,155px)),linear-gradient(black 52%,transparent);
+      mask-composite:intersect;
+    }
+  }
+  .interactive.day .identity {background:linear-gradient(130deg,#c6ffddd9,#ebfff4f2 54%,#c4ffdfdf)}
+}

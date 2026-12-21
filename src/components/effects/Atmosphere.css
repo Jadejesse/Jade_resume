@@ -1,0 +1,63 @@
+/* Both scenes share this overlay. All layers ignore pointer input. */
+.pointer-canvas,.nebula-layer,.stardust {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.nebula-layer {z-index:1}
+.pointer-canvas {z-index:150}
+.stardust {overflow:hidden;z-index:1;color:#b4faff}
+.desktop .stardust {z-index:-1;color:#ffd992}
+.stardust i {
+  position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 7px currentColor,0 0 13px currentColor;
+  opacity:.72;animation:liftLight infinite ease-in-out alternate;
+}
+.stardust i:nth-child(3n) {width:5px;height:5px;filter:blur(1px);color:#ffaca0}
+.stardust i:nth-child(4n) {width:2px;height:2px;color:#93e6ff}
+.stardust i:nth-child(7n) {color:#d3bcff}
+.stardust i:nth-child(6n + 1)::after,.stardust i:nth-child(6n + 1)::before {
+  position:absolute;content:"";inset:-6px 1px;background:linear-gradient(transparent,currentColor,transparent);
+}
+.stardust i:nth-child(6n + 1)::before {transform:rotate(90deg)}
+@keyframes liftLight{
+  0%{transform:translate3d(-5px,10px,0) scale(.6);opacity:.14}
+  52%{opacity:.92}
+  100%{transform:translate3d(19px,-36px,0) scale(1.12);opacity:.45}
+}
+.stardust b {
+  display:block;position:absolute;width:clamp(80px,12vw,220px);height:2px;
+  top:12%;left:87%;background:linear-gradient(90deg,#fff,#69ddffa6 10%,transparent 85%);
+  filter:drop-shadow(0 0 5px #57edf8);opacity:0;
+  transform-origin:0 50%;animation:meteor 14s ease-in infinite 3.4s;
+}
+.stardust b+b {left:31%;top:1%;animation-delay:9s;animation-duration:18s;width:9vw}
+@keyframes meteor{
+  0%{transform:rotate(-33deg) translateX(16vw) scaleX(.4);opacity:0}
+  1.3%{opacity:.85}
+  6%{transform:rotate(-33deg) translateX(-32vw) scaleX(1.1);opacity:0}
+  100%{opacity:0}
+}
+[data-quality="full"] :is(.sky-layer,.scene) {
+  scale:1.032;
+  transition:translate .95s cubic-bezier(.23,.69,.23,1);
+  animation:sceneBreathe 21s ease-in-out infinite alternate;
+}
+@keyframes sceneBreathe{to{transform:scale(1.023)}}
+.nameplate {position:relative;width:fit-content}
+.nameplate .chromatic {
+  position:absolute;inset:0;user-select:none;pointer-events:none;opacity:0;
+  color:#5af3ff;text-shadow:3px 0 #ff4ea7;clip-path:inset(35% 0 42%);
+}
+.nameplate .echo {color:#ffd2f6;text-shadow:-2px 0 #55efff;clip-path:inset(68% 0 16%)}
+[data-quality="full"] .nameplate .chromatic {animation:signalShift 13s steps(1,end) infinite 4s}
+[data-quality="full"] .nameplate .echo {animation-delay:4.06s;animation-direction:normal;--offset:-4px}
+@keyframes signalShift{
+  0%,2.2%,100%{opacity:0;transform:translateX(0)}
+  .45%{opacity:.7;transform:translateX(var(--offset,4px))}
+  1.3%{opacity:.55;transform:translateX(calc(var(--offset,4px) * -.55))}
+}
+.scene-controls {display:flex;align-items:center;justify-self:start}
+@media print{.pointer-canvas,.nebula-layer,.stardust,.chromatic{display:none!important}}

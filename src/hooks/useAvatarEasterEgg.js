@@ -1,50 +1,46 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { sounds } from '../utils/sounds.js';
 
-// "Click the avatar 10 times" easter egg from the original enhanced-features.js
-// (avatarEasterEgg): party mode + image overlay + theme song for 5 seconds.
-// `.party-image-overlay` / `body.party-mode` styling comes from enhanced-features.css.
 export function useAvatarEasterEgg() {
+  const dialog = useRef(null);
+  const taps = useRef(0);
+  const stopCue = useRef(null);
+  const [active, setActive] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  function activate() {
+    if (active) return;
+    taps.current++;
+    if (taps.current === 1) sounds.prepareAvatar();
+    if (taps.current < 10) return;
+    taps.current = 0;
+    setActive(true);
+    stopCue.current = sounds.playAvatar();
+  }
+
+  function close() {
+    setActive(false);
+  }
+
   useEffect(() => {
-    const avatar = document.querySelector('.avatar');
-    if (!avatar) return undefined;
-
-    avatar.style.cursor = 'pointer';
-    avatar.title = 'Click 10 times for surprise!';
-
-    let clicks = 0;
-    let overlay = null;
-    let audio = null;
-    let timer;
-
-    const handleClick = () => {
-      clicks += 1;
-      if (clicks < 10) return;
-      clicks = 0;
-
-      document.body.classList.add('party-mode');
-      overlay = document.createElement('div');
-      overlay.className = 'party-image-overlay';
-      overlay.innerHTML = `<img src="${import.meta.env.BASE_URL}assets/images/back_image.jpg" alt="Special" class="party-image">`;
-      document.body.appendChild(overlay);
-
-      audio = new Audio('https://cdn.pixabay.com/audio/2022/11/22/audio_3d52a1d6cc.mp3');
-      audio.volume = 0.4;
-      audio.play().catch(() => {});
-
-      timer = window.setTimeout(() => {
-        document.body.classList.remove('party-mode');
-        if (overlay) overlay.remove();
-        if (audio) { audio.pause(); audio = null; }
-      }, 5000);
-    };
-
-    avatar.addEventListener('click', handleClick);
+    if (!active) return;
+    const popup = dialog.current;
+    popup.showModal();
+    const limit = window.setTimeout(() => stopCue.current?.(), 5000);
     return () => {
-      window.clearTimeout(timer);
-      avatar.removeEventListener('click', handleClick);
-      document.body.classList.remove('party-mode');
-      if (overlay) overlay.remove();
-      if (audio) audio.pause();
+      window.clearTimeout(limit);
+      stopCue.current?.();
+      stopCue.current = null;
+      popup.close();
     };
-  }, []);
+  }, [active]);
+
+  useEffect(() => {
+    // Give slow devices the full five seconds after the image is ready.
+    if (!active || !ready) return;
+    const timer = window.setTimeout(close, 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, ready]);
+
+  return { dialog, active, ready, setReady, activate, close };
 }

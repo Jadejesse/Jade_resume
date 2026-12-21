@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
   background: var(--bg);
@@ -58,3 +58,19 @@ canvas {
     transition-duration: 0.001ms !important;
   }
 }
+body {font-family:'DM Sans Variable',sans-serif}
+button, input {font-family:inherit}
+a,button { -webkit-tap-highlight-color: transparent; touch-action:manipulation }
+button {cursor:pointer;color:inherit}
+a {text-decoration:none;color:inherit}
+:focus-visible {outline: 3px solid #f9b7a4;outline-offset:5px}
+.jade-logo {display:inline-flex;align-items:center;gap:12px;font:700 1.5rem/1 "Space Grotesk Variable",sans-serif;letter-spacing:.09em;width:fit-content}
+.brand-spark {width:30px;height:30px;display:inline-block;background:var(--highlight,#ffa996);clip-path:polygon(50% 0,60% 28%,70% 38%,100% 50%,72% 60%,61% 72%,50% 100%,39% 72%,28% 60%,0 50%,28% 39%,40% 28%)}
+.ms-logo {--sq:18px;width:var(--sq);height:var(--sq);display:inline-grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5px;flex-shrink:0;vertical-align:middle}
+.ms-logo i:nth-child(1) {background:#f35022}.ms-logo i:nth-child(2){background:#80ba01}.ms-logo i:nth-child(3){background:#02a4ef}.ms-logo i:nth-child(4){background:#ffb902}
+.player{display:inline-flex;align-items:center;justify-content:center;gap:11px;border-radius:40px;font-weight:600;font-size:.92rem;color:inherit;padding:13px 18px;position:relative;white-space:nowrap;background:#ffffff10;border:1px solid #ffffff38;backdrop-filter:blur(15px);transition:background .2s}
+.player:hover{background:#ffffff28}.player svg,.equalizer{color:var(--highlight,#ffae9b)}
+.equalizer{height:19px;display:flex;align-items:center;gap:2.5px;margin-left:4px}
+.equalizer i{width:2px;display:block;border-radius:5px;background:currentColor}
+.on .equalizer i{animation:pulseNote .65s infinite linear alternate}
+@keyframes pulseNote{from{transform:scaleY(.25)}to{transform:scaleY(1.08)}}

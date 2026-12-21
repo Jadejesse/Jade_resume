@@ -1,0 +1,106 @@
+/* The sticky bar's footprint never changes. On a downward swipe, the second
+   tier folds away without moving any section under the user's finger. */
+.resume .sections {position:relative}
+.current-section,.feature-short {display:none}
+@media screen and (max-width:400px) {
+  .interactive .extra summary .feature-label {display:none}
+  .interactive .extra summary .feature-short {display:inline}
+  .interactive .extra summary {padding-inline:3px}
+}
+@media screen and (max-width:599px) {
+  .interactive.night .bar-top {--toolbar:rgba(6,17,38,.966)}
+  .interactive.day .bar-top {--toolbar:rgba(224,255,237,.97)}
+  .interactive {--links-height:82px}
+  .interactive .bar-top {
+    height:60px;
+    margin-bottom:var(--links-height);
+    backdrop-filter:blur(8px);
+    border:0;
+  }
+  .interactive .bar-inner {
+    height:100%;
+    padding-block:0;
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .interactive .bar-inner nav {
+    position:absolute;
+    inset:100% 0 auto;
+    width:100%;
+    height:var(--links-height);
+    padding:0 4vw 5px;
+    background:var(--toolbar);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--grid);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px 4px;
+    transition:opacity .16s,transform .18s,visibility .18s;
+  }
+  .interactive .bar-inner nav a {
+    min-height:36px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+  }
+  .interactive .sheet {scroll-margin-top:calc(73px + var(--links-height))}
+  .interactive .compact-nav {box-shadow:0 1px 0 var(--grid),0 4px 14px #010b1f20}
+  .interactive .compact-nav nav {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-7px);
+  }
+  .interactive .compact-nav .current-section {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    border:1px solid color-mix(in srgb, var(--current) 34%, transparent);
+    background:color-mix(in srgb, var(--current) 8%,transparent);
+    border-radius:14px;
+    font-size:1rem;
+    font-weight:650;
+    color:var(--current);
+    min-height:40px;
+    padding:0 10px;
+  }
+  .interactive .bar-tools button {
+    width:39px;height:39px;justify-content:center;padding:0;
+  }
+  .interactive .extra {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:9px;
+    padding-top:12px;
+  }
+  .interactive .extra .scene-controls {width:100%}
+  .interactive .extra .scene-controls .player {justify-content:center;gap:6px;padding-inline:6px}
+  .interactive .extra .player svg {flex-shrink:0;width:17px}
+  .interactive .extra details {width:auto;min-width:0}
+  .interactive .extra details[open] {grid-column:1/-1}
+  .interactive .extra:has(details[open]) .scene-controls {grid-column:1/-1}
+  .interactive .extra summary {font-size:.91rem;min-height:41px;gap:5px}
+  .interactive .extra .equalizer {display:none}
+  .interactive .identity {row-gap:13px}
+}
+@media screen and (max-width:365px) {
+  .interactive .compact-nav .current-section {padding:0 6px;font-size:.93rem}
+  .interactive .compact-nav .bar-inner {gap:3px}
+  .interactive .extra summary {font-size:.85rem}
+  .interactive .extra .scene-controls .player {font-size:.94rem;gap:4px;padding-inline:4px}
+  .interactive .extra {gap:6px}
+}
+@media screen and (max-width:338px) {
+  .interactive .extra summary svg {width:14px}
+  .interactive .extra summary {gap:3px}
+}
+@media screen and (min-width:600px) and (max-width:980px) {
+  .interactive .bar-inner nav {justify-content:space-between;gap:9px}
+}
+@media screen and (max-width:980px) {
+  .interactive .bar-top {backdrop-filter:blur(8px)}
+}
