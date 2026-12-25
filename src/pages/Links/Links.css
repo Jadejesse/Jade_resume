@@ -4,7 +4,10 @@
   display:grid;grid-template-rows:auto 1fr auto;color:#f8f6ff;background:#14075c;
 }
 .links-page .scene,.links-page .dusk {position:absolute;inset:0;z-index:-1;pointer-events:none}
-.links-page .scene {background-size:cover;background-repeat:no-repeat;background-position:0 22%;transform-origin:0 0}
+.links-page .scene {background-size:cover;background-repeat:no-repeat;background-position:0 22%}
+/* Same gentle sway as the home page. The spare margin hides the moving edges. */
+.links-page[data-quality=full] .scene {inset:-14px;will-change:transform,translate;backface-visibility:hidden}
+.links-page .stardust {z-index:-1}
 .links-page .dusk {background:linear-gradient(90deg,#0d0540b3,#0d054080 38%,transparent 62%)}
 .links-page header {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px var(--edge) 10px}
 .links-page header nav {display:flex;gap:8px}

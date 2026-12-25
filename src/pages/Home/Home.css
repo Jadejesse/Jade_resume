@@ -299,3 +299,10 @@
   .home-bottom .local-info>div {font-size:.75rem}
   .home-bottom .local-info>div+div {font-size:.715rem}
 }
+/* Seven menu items fit without a page scrollbar on medium-height windows. */
+@media(min-width:901px) and (min-height:741px) and (max-height:860px) {
+  .intro {padding-top:32px}
+  .home-nav nav {margin-block:26px 16px;padding-top:16px;gap:4px}
+  .local-info {padding-top:15px}
+  .home-bottom .scene-controls {margin-block:20px 26px}
+}

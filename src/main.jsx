@@ -15,7 +15,8 @@ import './styles/animations.css';
 startLofi();
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <HashRouter>
+    {/* Keep the current page on screen until the next one is ready. */}
+    <HashRouter future={{ v7_startTransition: true }}>
       <App />
     </HashRouter>
   </React.StrictMode>,

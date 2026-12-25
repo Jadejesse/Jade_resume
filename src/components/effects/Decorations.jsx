@@ -62,7 +62,7 @@ function Decorations({ quality, home = false, image = 'assets/images/1336080.web
         <LightField home={home} quality={quality}/>
         <Stardust quality={quality} home={home} />
         <EffectBoundary>
-          <PointerFx neon={!home} quality={quality} point={point} layer={layer} />
+          <PointerFx neon={false} quality={quality} point={point} layer={layer} />
         </EffectBoundary>
       </>}
     </>
