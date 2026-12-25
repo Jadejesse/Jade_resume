@@ -256,7 +256,9 @@
     linear-gradient(95deg,#12203947,transparent 48%,transparent 83%,#1310254f);
 }
 .desktop .home-rail {
-  background:linear-gradient(155deg,#182640c9,#081d2ddd 55%,#40294ec9);
+  /* Clear glass: the wallpaper stays visible behind the menu. */
+  background:linear-gradient(155deg,#18264059,#081d2d66 55%,#40294e59);
+  backdrop-filter:blur(3px) saturate(115%);
   box-shadow:inset -1px 0 #b3faff45,inset 0 0 50px #03b6db12,0 8px 45px #02071973;
 }
 .desktop .intro h1 .period {color:#96fbff;text-shadow:0 0 17px #05e6ff}

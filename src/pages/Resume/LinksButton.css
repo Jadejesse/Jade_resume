@@ -1,0 +1,10 @@
+/* Seven equal keys: six sections and the Links page. */
+@media screen and (min-width:981px) {
+  .interactive .bar-inner nav {grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+/* Phones show four keys above three, with no empty slot. */
+@media screen and (max-width:599px) {
+  .interactive .bar-inner nav {grid-template-columns:repeat(12,minmax(0,1fr));column-gap:2px}
+  .interactive .bar-inner nav a {grid-column:span 3}
+  .interactive .bar-inner nav a:nth-child(n+5) {grid-column:span 4}
+}

@@ -16,7 +16,7 @@ import './Home.css';
 
 const sections = [
  ['Home','/'], ['About Me','/resume#about'], ['Expertise','/resume#skills'],
- ['Experience','/resume#experience'], ['Projects','/resume#projects'], ['Contact','/resume#contact']
+ ['Experience','/resume#experience'], ['Projects','/resume#projects'], ['Links','/links'], ['Contact','/resume#contact']
 ];
 const icons = { '☀️': Sun, '🌤️': CloudSun, '⛅': CloudSun, '☁️': Cloud, '🌫️':Cloud, '🌨️':Snowflake, '⛈️':CloudLightning, '🌧️': CloudRain, '🌦️':CloudRain };
 function LocalInfo(){
@@ -34,7 +34,7 @@ function Console({onDismiss}){
   const ref=useRef(null);
   const navigate=useNavigate();
   const [error,setError]=useState('');
-  const commands = sections.slice(1).map(([,path])=>[path.split('#')[1],path]);
+  const commands = sections.slice(1).map(([,path])=>[path.split('#')[1] || path.slice(1),path]);
   useEffect(()=>{const el=ref.current; el.showModal();el.querySelector("input")?.focus();return ()=>el.close()},[]);
   function submit(e){
     e.preventDefault();

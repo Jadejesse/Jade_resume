@@ -34,10 +34,10 @@ function Stardust({ quality, home }) {
   );
 }
 
-function Decorations({ quality, home = false, activity, day = false }) {
+function Decorations({ quality, home = false, image = 'assets/images/1336080.webp', activity, day = false }) {
   const point = useRef({ x: 0, y: 0 });
   const layer = useRef(null);
-  const wallpaper = home ? { backgroundImage: 'url(' + asset('assets/images/1336080.webp') + ')' } : {
+  const wallpaper = home ? { backgroundImage: 'url(' + asset(image) + ')' } : {
     '--wall-wide': 'url(' + asset('legacy/1310224.jpeg') + ')',
     '--wall-mobile': 'url(' + asset('assets/images/sky-mobile.webp') + ')',
   };

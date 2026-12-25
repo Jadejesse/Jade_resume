@@ -1,0 +1,75 @@
+.links-page {
+  --highlight:#8defff;--edge:clamp(20px,4.5vw,76px);
+  position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;
+  display:grid;grid-template-rows:auto 1fr auto;color:#f8f6ff;background:#14075c;
+}
+.links-page .scene,.links-page .dusk {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.links-page .scene {background-size:cover;background-repeat:no-repeat;background-position:0 22%;transform-origin:0 0}
+.links-page .dusk {background:linear-gradient(90deg,#0d0540b3,#0d054080 38%,transparent 62%)}
+.links-page header {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px var(--edge) 10px}
+.links-page header nav {display:flex;gap:8px}
+.links-page header nav a {
+  display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;font-weight:600;font-size:.93rem;
+  border:1px solid #c9b8ff45;border-radius:13px;background:#1b0b5e8c;backdrop-filter:blur(10px);transition:background .2s;
+}
+.links-page header nav a:hover {background:#4a23b0b3}
+.links-page main {align-self:center;width:min(520px,100% - 2*var(--edge));margin-left:var(--edge);padding-block:14px;display:grid;gap:16px}
+.links-page h1 {margin:0;font:700 clamp(2.5rem,4.4vw,3.6rem)/1 "Space Grotesk Variable",sans-serif;letter-spacing:-.05em;text-shadow:0 0 24px #ff5fd580}
+.links-intro {margin:-4px 0 6px;font-size:1.06rem;color:#e6deff;text-shadow:0 1px 8px #0d0540}
+.link-card {
+  display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;padding:21px 22px;border-radius:20px;
+  background:linear-gradient(130deg,#1c0c62bf,#120748b3);border:1px solid #d1a6ff52;
+  backdrop-filter:blur(9px);box-shadow:0 12px 36px #07022a66;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+a.link-card:hover,a.link-card:focus-visible {transform:translateY(-4px);border-color:#ff8edb;box-shadow:0 14px 40px #07022a80,0 0 26px #ff4fc64d}
+.link-code {
+  display:grid;place-items:center;width:62px;height:62px;border-radius:16px;
+  font:700 1.02rem/1 "Orbitron Variable",sans-serif;color:#fff;
+  background:linear-gradient(140deg,#ff5fae,#8a3dff);box-shadow:0 0 20px #ff4fc64d;
+}
+.link-card h2 {margin:2px 0 7px;font:700 1.36rem/1.2 "Space Grotesk Variable",sans-serif;letter-spacing:-.025em}
+.link-card p {margin:0;line-height:1.5;color:#e9e3ff}
+.link-card .link-area {font-size:.88rem;font-weight:600;color:#ffa8dd}
+.link-card ul {display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:13px 0 0;padding:0}
+.link-card li {font-size:.84rem;font-weight:550;padding:4px 10px;border-radius:9px;background:#ffffff17;border:1px solid #ffffff24}
+.link-card .link-action {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:14px;font-weight:650;color:var(--highlight)}
+.link-action small {margin-left:auto;font-size:.83rem;font-weight:500;color:#d3c9f5}
+.link-card.pending {border-style:dashed}
+.pending .link-code {background:#ffffff1c;box-shadow:none}
+.pending .link-action {color:#d3c9f5}
+.links-page .soundtrack {
+  --wave:#86f8ff;--disc:#ff99de;color:#fff4fe;border-color:#ff9eef8a;
+  background:linear-gradient(110deg,#2c2358c7,#421e55ba 55%,#163259d4);
+}
+.links-page footer {padding:10px var(--edge) 26px}
+/* Both cards fit on a laptop screen without scrolling. */
+@media (min-width:761px) and (max-height:900px) {
+  .links-page header {padding-top:18px}
+  .links-page main {width:min(560px,100% - 2*var(--edge));gap:11px;padding-block:4px}
+  .links-page h1 {font-size:2.5rem}
+  .links-intro {margin:-3px 0 2px}
+  .link-card {padding:15px 19px}
+  .link-card ul,.link-card .link-action {margin-top:10px}
+  .links-page footer {padding-block:8px 16px}
+}
+@media (min-width:761px) and (max-height:700px) {
+  .links-page header {padding-block:12px 0}
+  .links-page h1 {font-size:2rem}
+  .link-card {grid-template-columns:52px minmax(0,1fr);padding:11px 16px;gap:14px}
+  .link-code {width:52px;height:52px;font-size:.9rem}
+  .link-card h2 {font-size:1.2rem;margin:0 0 3px}
+  .link-card p {font-size:.93rem;line-height:1.4}
+  .link-card ul,.link-card .link-action {margin-top:7px}
+  .link-card li {padding:2px 8px;font-size:.8rem}
+}
+@media (max-width:760px) {
+  /* The figure stays above the text on a phone. */
+  .links-page .scene {bottom:auto;height:420px;background-position:64% 0;mask-image:linear-gradient(#000 60%,transparent)}
+  .links-page .dusk {background:linear-gradient(transparent 220px,#0d054099 330px,transparent 460px)}
+  .links-page header {padding-top:18px}
+  .links-page header nav a {padding:0 12px}
+  .links-page main {align-self:start;padding-top:196px}
+  .link-card {grid-template-columns:50px minmax(0,1fr);gap:14px;padding:17px}
+  .link-code {width:50px;height:50px;border-radius:13px;font-size:.87rem}
+}
+.links-page[data-quality=off] * {animation:none!important;transition:none!important}

@@ -12,6 +12,8 @@ export function useKonamiCode() {
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
       matched = key === sequence[matched] ? matched + 1 : key === sequence[0] ? 1 : 0;
       setProgress(matched);
+      // Each correct key gets the same mahjong tile click as an avatar tap.
+      if (matched && !event.repeat) sounds.playTile();
       if (matched === sequence.length) {
         matched = 0;
         stopCue?.();

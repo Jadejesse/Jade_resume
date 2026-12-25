@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
-import {ChevronDown, Sun, Moon, UserRound, BriefcaseBusiness, Cpu, Download, Mail, Phone, Linkedin, Github, CodeXml, Gamepad2, MapPin, GraduationCap, Award, ExternalLink} from 'lucide-react';
+import {ChevronDown, Sun, Moon, UserRound, BriefcaseBusiness, Cpu, Download, Mail, Phone, Linkedin, Github, CodeXml, Gamepad2, MapPin, GraduationCap, Award, ExternalLink, Link2} from 'lucide-react';
 import {profile} from '../../data/profile.js';
 import {projects} from '../../data/projects.js';
 import {useScrollReveal} from '../../hooks/useScrollReveal.js';
@@ -26,6 +26,7 @@ import './Neon.css';
 import './Typography.css';
 import './MobileNavigation.css';
 import './Daylight.css';
+import './LinksButton.css';
 
 const links=['About','Experience','Skills','Projects','Education','Contact'];
 const sectionIcons = {About:UserRound, Experience:BriefcaseBusiness, Skills:Cpu, Projects:CodeXml, Education:GraduationCap, Contact:Mail};
@@ -79,7 +80,9 @@ export default function Resume(){
           const h='#'+label.toLowerCase();
           const Icon=sectionIcons[label];
           return <Link key={h} style={{'--key-color':sectionColors[label.toLowerCase()][dark?0:1]}} aria-current={navigation.active===h?'location':undefined} to={path+h} onClick={()=>{if(hash===h)navigation.jump(h)}}><Icon aria-hidden="true" size={20}/>{label}</Link>
-        })}</nav>
+        })}
+          <Link style={{'--key-color':dark?'#b9a4ff':'#3f5700'}} to="/links"><Link2 aria-hidden="true" size={20}/>Links</Link>
+        </nav>
         <div className="bar-tools">
           <button onClick={toggle} aria-pressed={dark} title={dark?'Use light theme':'Use dark theme'} aria-label={dark?'Use light theme':'Use dark theme'}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>
         </div>
